@@ -1,0 +1,1750 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#172b40" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <title>Summer 2027 · Application HQ</title>
+    <style>
+      :root {
+        --bg: #eef3f7;
+        --card: #fff;
+        --ink: #142b3e;
+        --mut: #5e7184;
+        --line: #d9e3eb;
+        --accent: #176a64;
+        --soft: #e6f2ef;
+        --warn: #9c4b17;
+        --warnbg: #fff0df;
+        --shadow: 0 4px 20px #142b3e08;
+        color-scheme: light;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          15px/1.5 -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          sans-serif;
+      }
+      body.dark {
+        --bg: #101b26;
+        --card: #1b2b39;
+        --ink: #f0f6fb;
+        --mut: #b3c4d1;
+        --line: #3b4d5d;
+        --accent: #7dd6c5;
+        --soft: #244b48;
+        --warn: #ffd09e;
+        --warnbg: #49331f;
+        color-scheme: dark;
+      }
+      header {
+        background: #172b40;
+        color: white;
+        padding: 26px max(18px, calc((100% - 1080px) / 2)) 28px;
+      }
+      header p {
+        margin: 5px 0;
+        color: #c6d8e6;
+      }
+      h1 {
+        font-size: clamp(28px, 5vw, 42px);
+        letter-spacing: -1.3px;
+        margin: 8px 0;
+        line-height: 1.1;
+      }
+      h2 {
+        font-size: 22px;
+        letter-spacing: -0.4px;
+        margin: 0 0 12px;
+      }
+      h3 {
+        font-size: 17px;
+        margin: 0;
+      }
+      p {
+        margin: 7px 0;
+      }
+      small,
+      .mut {
+        color: var(--mut);
+        font-size: 12px;
+      }
+      .eyebrow {
+        font-size: 11px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        font-weight: 700;
+        color: #a8d5ce;
+      }
+      main {
+        max-width: 1120px;
+        margin: auto;
+        padding: 18px 16px 110px;
+      }
+      nav {
+        display: flex;
+        gap: 6px;
+        position: sticky;
+        top: 0;
+        z-index: 3;
+        background: var(--bg);
+        padding: 8px 0 12px;
+        overflow: auto;
+      }
+      button,
+      input,
+      select,
+      textarea {
+        font: inherit;
+      }
+      button {
+        cursor: pointer;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 10px 13px;
+        font-weight: 650;
+        background: var(--card);
+        color: var(--ink);
+        min-height: 43px;
+        white-space: nowrap;
+      }
+      button:active {
+        transform: scale(0.98);
+      }
+      button.primary,
+      button.active {
+        background: #176a64;
+        color: white;
+        border-color: #176a64;
+      }
+      button:focus-visible,
+      a:focus-visible,
+      input:focus-visible,
+      select:focus-visible,
+      textarea:focus-visible {
+        outline: 3px solid #55b7ad;
+        outline-offset: 2px;
+      }
+      input:not([type="checkbox"]),
+      select,
+      textarea {
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: var(--card);
+        color: var(--ink);
+        padding: 10px;
+        min-height: 43px;
+        max-width: 100%;
+      }
+      textarea {
+        width: 100%;
+        resize: vertical;
+        min-height: 90px;
+      }
+      a {
+        color: var(--accent);
+        font-weight: 650;
+      }
+      section[hidden],
+      [hidden] {
+        display: none !important;
+      }
+      .card,
+      .school,
+      .stat {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 16px;
+        box-shadow: var(--shadow);
+      }
+      .card {
+        margin-bottom: 12px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 9px;
+        margin: 0 0 14px;
+      }
+      .stat strong {
+        display: block;
+        font-size: 27px;
+        line-height: 1.15;
+      }
+      .stat small {
+        display: block;
+        margin-top: 5px;
+      }
+      .row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 9px;
+        flex-wrap: wrap;
+      }
+      .toolbar {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin: 0 0 12px;
+      }
+      .toolbar input {
+        flex: 1;
+        min-width: 130px;
+      }
+      .chip {
+        background: var(--soft);
+        color: var(--accent);
+        border-radius: 99px;
+        padding: 4px 9px;
+        font-size: 12px;
+        font-weight: 650;
+        display: inline-block;
+      }
+      .chip.urgent {
+        background: var(--warnbg);
+        color: var(--warn);
+      }
+      .bar {
+        height: 8px;
+        background: var(--line);
+        border-radius: 99px;
+        overflow: hidden;
+        margin: 8px 0 10px;
+      }
+      .bar i {
+        display: block;
+        height: 100%;
+        background: #23877b;
+        transition: width 0.22s ease;
+        border-radius: 99px;
+      }
+      .school h2 {
+        font-size: 22px;
+        margin: 0;
+      }
+      .school .sub {
+        color: var(--mut);
+        font-size: 13px;
+        margin: 4px 0 10px;
+      }
+      .fields {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        border-top: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+        padding: 12px 0;
+        margin: 12px 0;
+      }
+      .fields small {
+        display: block;
+      }
+      .fields b {
+        font-size: 13px;
+      }
+      .school p {
+        font-size: 13px;
+      }
+      .school select {
+        width: 100%;
+        margin: 5px 0 10px;
+      }
+      .check {
+        display: flex;
+        gap: 11px;
+        align-items: center;
+        border-bottom: 1px solid var(--line);
+        padding: 10px 4px;
+        min-height: 48px;
+        cursor: pointer;
+      }
+      .check:last-child {
+        border-bottom: 0;
+      }
+      .check input {
+        width: 23px;
+        height: 23px;
+        accent-color: #176a64;
+        flex-shrink: 0;
+        margin: 0;
+      }
+      .check.done span {
+        text-decoration: line-through;
+        color: var(--mut);
+      }
+      .check span {
+        flex: 1;
+        overflow-wrap: anywhere;
+      }
+      .check button {
+        min-height: 32px;
+        padding: 4px 9px;
+      }
+      .taskadd {
+        display: flex;
+        gap: 7px;
+        margin-top: 12px;
+      }
+      .taskadd input {
+        flex: 1;
+        min-width: 0;
+      }
+      .event {
+        display: grid;
+        grid-template-columns: 86px 1fr auto;
+        align-items: center;
+        gap: 12px;
+        border-bottom: 1px solid var(--line);
+        padding: 12px 0;
+      }
+      .event:last-child {
+        border-bottom: 0;
+      }
+      .event.completed .eventtitle {
+        text-decoration: line-through;
+        color: var(--mut);
+      }
+      .eventtitle {
+        font-weight: 700;
+      }
+      .event .date {
+        font-weight: 700;
+      }
+      .event .date small {
+        display: block;
+      }
+      .eventactions {
+        display: flex;
+        gap: 5px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      .eventactions button {
+        padding: 6px 9px;
+        min-height: 36px;
+      }
+      .note {
+        border-left: 3px solid #bf8b50;
+        padding: 8px 12px;
+        background: var(--card);
+        font-size: 13px;
+        margin: 12px 0;
+      }
+      .empty {
+        padding: 24px;
+        text-align: center;
+        color: var(--mut);
+      }
+      .toast {
+        position: fixed;
+        bottom: calc(18px + env(safe-area-inset-bottom));
+        left: 50%;
+        transform: translateX(-50%);
+        background: #172b40;
+        color: white;
+        padding: 12px 18px;
+        border-radius: 14px;
+        box-shadow: 0 6px 30px #0004;
+        z-index: 9;
+        max-width: 90vw;
+        white-space: normal;
+      }
+      .dialog {
+        border: 1px solid var(--line);
+        background: var(--card);
+        color: var(--ink);
+        border-radius: 16px;
+        padding: 20px;
+        max-width: min(92vw, 480px);
+        width: 100%;
+        box-shadow: 0 12px 60px #0004;
+      }
+      .dialog::backdrop {
+        background: #0c1c30a0;
+      }
+      .dialog input,
+      .dialog select {
+        width: 100%;
+        margin: 5px 0 13px;
+      }
+      .dialog label {
+        display: block;
+        font-size: 13px;
+      }
+      .save {
+        color: #c9e4db;
+        font-size: 12px;
+      }
+      .schooldetails {
+        margin: 12px 0 0;
+      }
+      .schooldetails summary {
+        font-weight: 700;
+        color: var(--accent);
+        cursor: pointer;
+        padding: 10px 0;
+      }
+      .tiny {
+        font-size: 12px;
+      }
+      .sectiontitle {
+        margin: 15px 0 10px;
+      }
+      .linkbutton {
+        display: inline-block;
+        text-decoration: none;
+        border: 1px solid var(--line);
+        padding: 10px 13px;
+        border-radius: 10px;
+      }
+      .preview {
+        margin: 0 0 14px;
+      }
+      .ready #fallback {
+        display: none;
+      }
+      body:not(.ready) #app {
+        display: none;
+      }
+      @media (max-width: 700px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+        .stats {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .event {
+          grid-template-columns: 68px 1fr;
+          gap: 8px;
+        }
+        .eventactions {
+          grid-column: 2;
+        }
+        .event .date {
+          font-size: 13px;
+        }
+        .card,
+        .school {
+          padding: 14px;
+        }
+        .stat {
+          padding: 13px;
+        }
+        nav {
+          flex-wrap: wrap;
+          overflow: visible;
+        }
+        nav button {
+          padding: 8px 9px;
+          min-height: 38px;
+          font-size: 13px;
+        }
+        .taskadd button {
+          padding: 8px 10px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="row">
+        <span class="eyebrow">International · CS / Engineering</span
+        ><span id="saveText" class="save">Local tracker</span>
+      </div>
+      <h1>Summer 2027 / Application HQ</h1>
+      <p>Your personal admissions command center.</p>
+    </header>
+    <main>
+      <div id="fallback">
+        <div class="card preview">
+          <b>Read-only preview</b>
+          <p>
+            To use the interactive checklists, open this app in a real browser,
+            not the iPhone Files or ChatGPT preview. All university data is
+            visible below.
+          </p>
+        </div>
+        <div class="grid">
+          <article class="school">
+            <h2>UChicago</h2>
+            <p>Immersion · Computational Thinking / AI / Quantum Computing</p>
+            <p><b>Opens:</b> Dec 2026 (exact date unconfirmed)</p>
+            <p><b>Deadlines:</b> Jan 13 priority · Mar 3 final</p>
+            <p><b>Decisions:</b> Mid-March / mid-April (estimated)</p>
+            <p><b>I-20:</b> I-20 eligible immersion</p>
+            <p>
+              <b>Scholarship:</b> Potential need-based reduction $5,070–$7,395
+              (earlier planning estimate; verify eligibility and award).
+            </p>
+            <p><b>Aid deadline:</b> Jan 13 recommended</p>
+            <p><b>Admission prospects:</b> Strong</p>
+            <p>
+              <b>English:</b> Tests optional in earlier shortlist; verify
+              current policy.
+            </p>
+            <p>
+              <b>Improve:</b> Technical project depth, academic essays, math
+              recommendation.
+            </p>
+            <a href="https://summer.uchicago.edu/pre-college/"
+              >Official website</a
+            >
+          </article>
+          <article class="school">
+            <h2>UC Berkeley</h2>
+            <p>Residential Pre-College Scholars · CS courses</p>
+            <p><b>Opens:</b> Expected February (unconfirmed)</p>
+            <p><b>Deadlines:</b> Mar 8 planning estimate; verify</p>
+            <p><b>Decisions:</b> TBA</p>
+            <p><b>I-20:</b> I-20 eligible residential track</p>
+            <p>
+              <b>Scholarship:</b> One full program award reported for 2026
+              ($15,987); 2027 availability unconfirmed.
+            </p>
+            <p><b>Aid deadline:</b> TBA; check when applications open</p>
+            <p><b>Admission prospects:</b> Strong</p>
+            <p>
+              <b>English:</b> Check English-medium school documentation / waiver
+              eligibility.
+            </p>
+            <p>
+              <b>Improve:</b> GitHub portfolio, programming demos, scholarship
+              essays.
+            </p>
+            <a href="https://precollege.berkeley.edu/residential"
+              >Official website</a
+            >
+          </article>
+          <article class="school">
+            <h2>Syracuse</h2>
+            <p>Summer College · credit-bearing CS / engineering</p>
+            <p><b>Opens:</b> Jan 4</p>
+            <p><b>Deadlines:</b> May 1 (estimated); apply earlier</p>
+            <p><b>Decisions:</b> Rolling, roughly 2–4 weeks (estimate)</p>
+            <p><b>I-20:</b> I-20 eligible credit-bearing track</p>
+            <p>
+              <b>Scholarship:</b> Up to 25% merit aid under prior-cycle policy;
+              verify international eligibility and 2027 award.
+            </p>
+            <p><b>Aid deadline:</b> Mar 1 (estimated)</p>
+            <p><b>Admission prospects:</b> Very strong</p>
+            <p>
+              <b>English:</b> English proficiency evidence; ask if a school
+              letter is accepted.
+            </p>
+            <p>
+              <b>Improve:</b> Show coding impact, businesses and leadership in
+              merit essay.
+            </p>
+            <a href="https://precollege.syr.edu/">Official website</a>
+          </article>
+          <article class="school">
+            <h2>Stanford</h2>
+            <p>Summer Session · Computer Science</p>
+            <p><b>Opens:</b> Nov 2, 2026</p>
+            <p>
+              <b>Deadlines:</b> Dec 14, 2026 early · Jan 20 regular · Mar 1 late
+            </p>
+            <p><b>Decisions:</b> Jan 14 / Feb 8 / Mar 15</p>
+            <p><b>I-20:</b> I-20 eligible, full-time (verify units)</p>
+            <p>
+              <b>Scholarship:</b> No confirmed institutional aid for high school
+              Summer Session.
+            </p>
+            <p><b>Aid deadline:</b> N/A</p>
+            <p><b>Admission prospects:</b> Competitive</p>
+            <p><b>English:</b> Check exemption for English-medium schooling.</p>
+            <p>
+              <b>Improve:</b> Advanced programming, technical depth, academic
+              essays.
+            </p>
+            <a href="https://summer.stanford.edu/">Official website</a>
+          </article>
+          <article class="school">
+            <h2>Johns Hopkins</h2>
+            <p>Explore Engineering Innovation · Homewood</p>
+            <p><b>Opens:</b> Early December 2026</p>
+            <p><b>Deadlines:</b> Feb 1 priority · Mar 12 visa applicants</p>
+            <p><b>Decisions:</b> Feb 26 / within 5 weeks</p>
+            <p><b>I-20:</b> I-20 eligible designated programs</p>
+            <p>
+              <b>Scholarship:</b> No international aid in earlier shortlist.
+            </p>
+            <p><b>Aid deadline:</b> N/A</p>
+            <p><b>Admission prospects:</b> Strong</p>
+            <p>
+              <b>English:</b> Possible exemption with 3+ years English-medium
+              schooling and official form; verify.
+            </p>
+            <p>
+              <b>Improve:</b> Engineering or robotics project; math/physics
+              recommendation.
+            </p>
+            <a href="https://ei.jhu.edu/">Official website</a>
+          </article>
+          <article class="school">
+            <h2>Harvard</h2>
+            <p>Secondary School Program · Computer Science</p>
+            <p><b>Opens:</b> December 2026</p>
+            <p><b>Deadlines:</b> Jan 13 early · Feb 10 international</p>
+            <p><b>Decisions:</b> Feb 17 / Mar 10</p>
+            <p><b>I-20:</b> I-20 eligible qualifying SSP</p>
+            <p>
+              <b>Scholarship:</b> Generally unavailable for international
+              applicants living abroad.
+            </p>
+            <p><b>Aid deadline:</b> N/A for ordinary international applicant</p>
+            <p><b>Admission prospects:</b> Competitive</p>
+            <p>
+              <b>English:</b> Expect official IELTS, TOEFL or Duolingo unless
+              program explicitly confirms an exemption.
+            </p>
+            <p>
+              <b>Improve:</b> English test, counselor report, essays and
+              academic achievements.
+            </p>
+            <a
+              href="https://summer.harvard.edu/high-school-programs/secondary-school-program/"
+              >Official website</a
+            >
+          </article>
+          <article class="school">
+            <h2>Yale</h2>
+            <p>Summer Session · Computer Science</p>
+            <p><b>Opens:</b> Jan 11</p>
+            <p><b>Deadlines:</b> Feb 22 priority · Apr 12 A · May 17 B</p>
+            <p><b>Decisions:</b> Mar 1 / rolling</p>
+            <p><b>I-20:</b> I-20 eligible qualifying full-time courses</p>
+            <p>
+              <b>Scholarship:</b> Generally unavailable without qualifying U.S.
+              tax documentation.
+            </p>
+            <p><b>Aid deadline:</b> N/A for ordinary international applicant</p>
+            <p><b>Admission prospects:</b> Competitive</p>
+            <p>
+              <b>English:</b> Verify English evidence and school-based
+              exemption.
+            </p>
+            <p>
+              <b>Improve:</b> Strong recommendations, academic writing and
+              mathematics.
+            </p>
+            <a href="https://summer.yale.edu/">Official website</a>
+          </article>
+          <article class="school">
+            <h2>UCLA</h2>
+            <p>Summer Courses · credit-bearing CS</p>
+            <p><b>Opens:</b> Feb 17</p>
+            <p><b>Deadlines:</b> May 1 I-20 documents (A/B; verify session)</p>
+            <p><b>Decisions:</b> Registration-based</p>
+            <p><b>I-20:</b> I-20 eligible qualifying full-time courses</p>
+            <p><b>Scholarship:</b> No confirmed international scholarship.</p>
+            <p><b>Aid deadline:</b> N/A</p>
+            <p><b>Admission prospects:</b> Very strong if eligible / space</p>
+            <p>
+              <b>English:</b> Check school transcript / English-medium
+              verification acceptance.
+            </p>
+            <p><b>Improve:</b> Meet course prerequisites; register early.</p>
+            <a href="https://summer.ucla.edu/registration/">Official website</a>
+          </article>
+        </div>
+      </div>
+      <div id="app">
+        <div id="storageWarning" class="note" hidden>
+          Local saving is blocked. Keep this page open and export a backup
+          before closing.
+        </div>
+        <nav aria-label="Main navigation">
+          <button data-tab="home" class="active">Overview</button
+          ><button data-tab="schools">Universities</button
+          ><button data-tab="tasks">Checklists</button
+          ><button data-tab="timeline">Timeline</button
+          ><button data-tab="settings">Settings</button>
+        </nav>
+        <section id="home">
+          <div id="stats" class="stats"></div>
+          <div class="card" id="next"></div>
+          <div class="card">
+            <div class="row">
+              <h2>Next actions</h2>
+              <button data-go="tasks">All checklists</button>
+            </div>
+            <div id="quick"></div>
+          </div>
+          <div class="card">
+            <div class="row">
+              <h2>University progress</h2>
+              <button data-go="schools">View all</button>
+            </div>
+            <div id="overviewSchools"></div>
+          </div>
+        </section>
+        <section id="schools" hidden>
+          <div class="toolbar">
+            <input
+              type="search"
+              id="search"
+              placeholder="Find university…"
+              aria-label="Search universities"
+            /><select id="schoolFilter" aria-label="Filter universities">
+              <option value="all">All universities</option>
+              <option value="aid">Potential aid</option>
+              <option value="pending">Not submitted</option>
+              <option value="submitted">Submitted / decided</option></select
+            ><select id="sort" aria-label="Sort universities">
+              <option value="priority">My priority</option>
+              <option value="due">Next deadline</option>
+              <option value="name">Name A–Z</option>
+            </select>
+          </div>
+          <div id="schoolList" class="grid"></div>
+        </section>
+        <section id="tasks" hidden>
+          <div class="card">
+            <h2>Application checklists</h2>
+            <div class="toolbar">
+              <select id="taskSchool" aria-label="Choose checklist"></select
+              ><select id="taskFilter" aria-label="Filter tasks">
+                <option value="all">All tasks</option>
+                <option value="todo">Remaining</option>
+                <option value="done">Completed</option>
+              </select>
+            </div>
+            <div id="taskProgress"></div>
+            <div id="taskList"></div>
+            <form id="addTask" class="taskadd">
+              <input
+                id="taskText"
+                placeholder="Add a personal task…"
+                maxlength="180"
+                required
+                aria-label="New task"
+              /><button class="primary">+ Add</button>
+            </form>
+            <p class="mut">
+              Tap any task to mark it complete. Changes are saved automatically.
+            </p>
+          </div>
+        </section>
+        <section id="timeline" hidden>
+          <div class="card">
+            <div class="row">
+              <h2>Application timeline</h2>
+              <button class="primary" id="newEvent">+ Event</button>
+            </div>
+            <div class="toolbar">
+              <select id="eventFilter" aria-label="Filter timeline">
+                <option value="upcoming">Upcoming</option>
+                <option value="all">All events</option>
+                <option value="deadline">Deadlines & aid</option>
+                <option value="result">Decisions</option>
+                <option value="completed">Completed</option></select
+              ><select
+                id="eventSchool"
+                aria-label="Filter timeline by university"
+              ></select>
+            </div>
+            <div id="eventList"></div>
+            <p class="mut">
+              Dates from your earlier research are planning dates. Verify each
+              one on the official site. Edit any event to update your countdown.
+            </p>
+          </div>
+        </section>
+        <section id="settings" hidden>
+          <div class="card">
+            <h2>Preferences & backup</h2>
+            <div class="row">
+              <div>
+                <b>Dark mode</b>
+                <p class="mut">Switch appearance anytime.</p>
+              </div>
+              <button id="theme">Toggle theme</button>
+            </div>
+            <hr style="border: 0; border-top: 1px solid var(--line)" />
+            <div class="row">
+              <button id="export">Export backup</button
+              ><button id="import">Import backup</button
+              ><button id="calendar">Export calendar (.ics)</button
+              ><input
+                type="file"
+                id="file"
+                accept="application/json,.json"
+                hidden
+              />
+            </div>
+            <p class="mut">
+              Backup includes statuses, checklists, notes, custom tasks and
+              dates. Calendar export can be imported into Apple or Google
+              Calendar.
+            </p>
+          </div>
+          <div class="card">
+            <h2>English preparation</h2>
+            <p>
+              <b>School letter:</b> request official English-medium instruction
+              documentation. <b>Duolingo:</b> consider 135–145+ as a personal
+              target, not an admissions minimum. <b>IELTS:</b> 7.5–8.0 is a
+              useful long-term target. Verify waiver rules and test acceptance
+              with each university.
+            </p>
+          </div>
+          <div class="card">
+            <h2>About your data</h2>
+            <p>
+              Admission prospects are qualitative estimates, not acceptance
+              rates. Scholarships, I-20 rules and dates have not been reverified
+              for this app update. No live university feed or account sync. Your
+              progress stays in this browser.
+            </p>
+            <button id="reset">Reset all progress</button>
+          </div>
+        </section>
+      </div>
+    </main>
+    <dialog id="eventDialog" class="dialog">
+      <form id="eventForm">
+        <h2 id="dialogTitle">Edit event</h2>
+        <label>University<select id="editSchool" required></select></label
+        ><label
+          >Event name<input id="editTitle" maxlength="100" required /></label
+        ><label>Date<input id="editDate" type="date" required /></label
+        ><label
+          >Type<select id="editType">
+            <option value="deadline">Application / visa deadline</option>
+            <option value="aid">Scholarship</option>
+            <option value="open">Opening</option>
+            <option value="result">Decision</option>
+            <option value="check">Reminder / other</option>
+          </select></label
+        >
+        <div class="row">
+          <button type="button" id="cancelEvent">Cancel</button
+          ><button class="primary" type="submit">Save event</button>
+        </div>
+      </form>
+    </dialog>
+    <div id="toast" class="toast" role="status" hidden></div>
+    <script>
+      const DATA = {
+        S: [
+          {
+            id: "uchicago",
+            name: "UChicago",
+            program:
+              "Immersion · Computational Thinking / AI / Quantum Computing",
+            priority: 1,
+            aid: true,
+            chance: "Strong",
+            visa: "I-20 eligible immersion",
+            fund: "Potential need-based reduction $5,070–$7,395 (earlier planning estimate; verify eligibility and award).",
+            english:
+              "Tests optional in earlier shortlist; verify current policy.",
+            improve:
+              "Technical project depth, academic essays, math recommendation.",
+            open: "Dec 2026 (exact date unconfirmed)",
+            deadline: "Jan 13 priority · Mar 3 final",
+            result: "Mid-March / mid-April (estimated)",
+            aidDate: "Jan 13 recommended",
+            url: "https://summer.uchicago.edu/pre-college/",
+            events: [
+              ["2027-01-13", "Priority application", "deadline"],
+              ["2027-01-13", "Financial aid target", "aid", "recommended"],
+              ["2027-03-03", "Final application", "deadline"],
+            ],
+          },
+          {
+            id: "berkeley",
+            name: "UC Berkeley",
+            program: "Residential Pre-College Scholars · CS courses",
+            priority: 2,
+            aid: true,
+            chance: "Strong",
+            visa: "I-20 eligible residential track",
+            fund: "One full program award reported for 2026 ($15,987); 2027 availability unconfirmed.",
+            english:
+              "Check English-medium school documentation / waiver eligibility.",
+            improve: "GitHub portfolio, programming demos, scholarship essays.",
+            open: "Expected February (unconfirmed)",
+            deadline: "Mar 8 planning estimate; verify",
+            result: "TBA",
+            aidDate: "TBA; check when applications open",
+            url: "https://precollege.berkeley.edu/residential",
+            events: [
+              [
+                "2027-02-01",
+                "Check opening and scholarship rules",
+                "check",
+                "estimated",
+              ],
+              [
+                "2027-03-08",
+                "Residential application planning date",
+                "deadline",
+                "unconfirmed",
+              ],
+            ],
+          },
+          {
+            id: "syracuse",
+            name: "Syracuse",
+            program: "Summer College · credit-bearing CS / engineering",
+            priority: 3,
+            aid: true,
+            chance: "Very strong",
+            visa: "I-20 eligible credit-bearing track",
+            fund: "Up to 25% merit aid under prior-cycle policy; verify international eligibility and 2027 award.",
+            english:
+              "English proficiency evidence; ask if a school letter is accepted.",
+            improve:
+              "Show coding impact, businesses and leadership in merit essay.",
+            open: "Jan 4",
+            deadline: "May 1 (estimated); apply earlier",
+            result: "Rolling, roughly 2–4 weeks (estimate)",
+            aidDate: "Mar 1 (estimated)",
+            url: "https://precollege.syr.edu/",
+            events: [
+              ["2027-01-04", "Applications open", "open"],
+              [
+                "2027-03-01",
+                "Merit scholarship planning date",
+                "aid",
+                "estimated",
+              ],
+              [
+                "2027-05-01",
+                "Application planning date",
+                "deadline",
+                "estimated",
+              ],
+            ],
+          },
+          {
+            id: "stanford",
+            name: "Stanford",
+            program: "Summer Session · Computer Science",
+            priority: 4,
+            aid: false,
+            chance: "Competitive",
+            visa: "I-20 eligible, full-time (verify units)",
+            fund: "No confirmed institutional aid for high school Summer Session.",
+            english: "Check exemption for English-medium schooling.",
+            improve: "Advanced programming, technical depth, academic essays.",
+            open: "Nov 2, 2026",
+            deadline: "Dec 14, 2026 early · Jan 20 regular · Mar 1 late",
+            result: "Jan 14 / Feb 8 / Mar 15",
+            aidDate: "N/A",
+            url: "https://summer.stanford.edu/",
+            events: [
+              ["2026-11-02", "Applications open", "open"],
+              ["2026-12-14", "Early application", "deadline"],
+              ["2027-01-14", "Early decision", "result"],
+              ["2027-01-20", "Regular application", "deadline"],
+              ["2027-02-08", "Regular decision", "result"],
+              ["2027-03-01", "Late application", "deadline"],
+              ["2027-03-15", "Late decision", "result"],
+            ],
+          },
+          {
+            id: "jhu",
+            name: "Johns Hopkins",
+            program: "Explore Engineering Innovation · Homewood",
+            priority: 5,
+            aid: false,
+            chance: "Strong",
+            visa: "I-20 eligible designated programs",
+            fund: "No international aid in earlier shortlist.",
+            english:
+              "Possible exemption with 3+ years English-medium schooling and official form; verify.",
+            improve:
+              "Engineering or robotics project; math/physics recommendation.",
+            open: "Early December 2026",
+            deadline: "Feb 1 priority · Mar 12 visa applicants",
+            result: "Feb 26 / within 5 weeks",
+            aidDate: "N/A",
+            url: "https://ei.jhu.edu/",
+            events: [
+              ["2027-02-01", "Priority application", "deadline"],
+              ["2027-02-26", "Early decision", "result"],
+              ["2027-03-12", "Visa applicant deadline", "deadline"],
+            ],
+          },
+          {
+            id: "harvard",
+            name: "Harvard",
+            program: "Secondary School Program · Computer Science",
+            priority: 6,
+            aid: false,
+            chance: "Competitive",
+            visa: "I-20 eligible qualifying SSP",
+            fund: "Generally unavailable for international applicants living abroad.",
+            english:
+              "Expect official IELTS, TOEFL or Duolingo unless program explicitly confirms an exemption.",
+            improve:
+              "English test, counselor report, essays and academic achievements.",
+            open: "December 2026",
+            deadline: "Jan 13 early · Feb 10 international",
+            result: "Feb 17 / Mar 10",
+            aidDate: "N/A for ordinary international applicant",
+            url: "https://summer.harvard.edu/high-school-programs/secondary-school-program/",
+            events: [
+              ["2027-01-13", "Early application", "deadline"],
+              ["2027-02-10", "International application", "deadline"],
+              ["2027-02-17", "Early decision", "result"],
+              ["2027-03-10", "Regular decision", "result"],
+            ],
+          },
+          {
+            id: "yale",
+            name: "Yale",
+            program: "Summer Session · Computer Science",
+            priority: 7,
+            aid: false,
+            chance: "Competitive",
+            visa: "I-20 eligible qualifying full-time courses",
+            fund: "Generally unavailable without qualifying U.S. tax documentation.",
+            english: "Verify English evidence and school-based exemption.",
+            improve:
+              "Strong recommendations, academic writing and mathematics.",
+            open: "Jan 11",
+            deadline: "Feb 22 priority · Apr 12 A · May 17 B",
+            result: "Mar 1 / rolling",
+            aidDate: "N/A for ordinary international applicant",
+            url: "https://summer.yale.edu/",
+            events: [
+              ["2027-01-11", "Applications open", "open"],
+              ["2027-02-22", "Priority application", "deadline"],
+              ["2027-03-01", "Priority decision", "result"],
+              ["2027-04-12", "Session A application", "deadline"],
+              ["2027-05-17", "Session B application", "deadline"],
+            ],
+          },
+          {
+            id: "ucla",
+            name: "UCLA",
+            program: "Summer Courses · credit-bearing CS",
+            priority: 8,
+            aid: false,
+            chance: "Very strong if eligible / space",
+            visa: "I-20 eligible qualifying full-time courses",
+            fund: "No confirmed international scholarship.",
+            english:
+              "Check school transcript / English-medium verification acceptance.",
+            improve: "Meet course prerequisites; register early.",
+            open: "Feb 17",
+            deadline: "May 1 I-20 documents (A/B; verify session)",
+            result: "Registration-based",
+            aidDate: "N/A",
+            url: "https://summer.ucla.edu/registration/",
+            events: [
+              ["2027-02-17", "Registration opens", "open"],
+              ["2027-05-01", "I-20 documents for sessions A/B", "deadline"],
+              [
+                "2027-06-01",
+                "Session C I-20 planning date",
+                "deadline",
+                "verify",
+              ],
+            ],
+          },
+        ],
+        tasks: [
+          "Check exact 2027 program eligibility and dates",
+          "Confirm I-20 / visa eligibility",
+          "Prepare transcript",
+          "Request recommendation",
+          "Confirm English waiver or test",
+          "Complete essays / portfolio",
+          "Submit application",
+          "Submit financial aid documents (if applicable)",
+          "Record decision",
+          "Complete enrollment and visa documents",
+        ],
+        prep: [
+          "Obtain official transcript and grading scale",
+          "Request English-medium instruction letter from principal/counselor",
+          "Ask mathematics or CS teacher for recommendation",
+          "Prepare one-page activities résumé",
+          "Polish two or three GitHub projects and README files",
+          "Collect website analytics and evidence of personal contribution",
+          "Verify awards and competition levels",
+          "Draft personal statement about CS / engineering",
+          "Check English waiver rules; schedule test if needed",
+          "Prepare family financial documents for aid",
+          "Verify passport validity and visa timeline",
+        ],
+      };
+    </script>
+    <script>
+      "use strict";
+      const { S, tasks, prep } = DATA,
+        $ = (id) => document.getElementById(id),
+        statuses = [
+          "Not started",
+          "In progress",
+          "Submitted",
+          "Accepted",
+          "Waitlisted",
+          "Rejected",
+          "Enrolled",
+          "Not applying",
+        ];
+      const KEY = "summer2027-hq-v3",
+        oldKey = "summer2027-tracker-v1",
+        fresh = () => ({
+          schools: {},
+          prep: {},
+          dates: {},
+          custom: {},
+          events: {},
+          eventDone: {},
+          theme: false,
+          tab: "home",
+          taskSchool: "general",
+        });
+      let state = fresh(),
+        storage = true,
+        editId = null,
+        toastTimer;
+      function normalize(x) {
+        let a = fresh();
+        if (x && typeof x === "object") {
+          for (let k of [
+            "schools",
+            "prep",
+            "dates",
+            "custom",
+            "events",
+            "eventDone",
+          ])
+            if (x[k] && typeof x[k] === "object" && !Array.isArray(x[k]))
+              a[k] = x[k];
+          a.theme = !!x.theme;
+          a.tab = ["home", "schools", "tasks", "timeline", "settings"].includes(
+            x.tab,
+          )
+            ? x.tab
+            : "home";
+          a.taskSchool = ["general", ...S.map((s) => s.id)].includes(
+            x.taskSchool,
+          )
+            ? x.taskSchool
+            : "general";
+        }
+        return a;
+      }
+      try {
+        let x = localStorage.getItem(KEY) || localStorage.getItem(oldKey);
+        if (x) state = normalize(JSON.parse(x));
+        localStorage.setItem(KEY, JSON.stringify(state));
+      } catch (e) {
+        storage = false;
+        $("storageWarning").hidden = false;
+      }
+      function save() {
+        try {
+          localStorage.setItem(KEY, JSON.stringify(state));
+          $("saveText").textContent = "✓ Saved on this device";
+          storage = true;
+          $("storageWarning").hidden = true;
+        } catch (e) {
+          storage = false;
+          $("saveText").textContent = "Not saved — export backup";
+          $("storageWarning").hidden = false;
+        }
+      }
+      function ss(id) {
+        let p = state.schools[id];
+        if (!p || typeof p !== "object") p = state.schools[id] = {};
+        if (!statuses.includes(p.status)) p.status = "Not started";
+        if (!p.checks || typeof p.checks !== "object") p.checks = {};
+        if (typeof p.note !== "string") p.note = "";
+        return p;
+      }
+      const esc = (s) =>
+        String(s ?? "").replace(
+          /[&<>"']/g,
+          (c) =>
+            ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#39;",
+            })[c],
+        );
+      const name = (id) => S.find((s) => s.id === id)?.name || "General";
+      const validDate = (d) =>
+        typeof d === "string" &&
+        /^\d{4}-\d{2}-\d{2}$/.test(d) &&
+        Number.isFinite(Date.parse(d + "T00:00:00Z"));
+      function diff(d) {
+        let n = new Date();
+        return Math.round(
+          (Date.parse(d + "T00:00:00Z") -
+            Date.UTC(n.getFullYear(), n.getMonth(), n.getDate())) /
+            864e5,
+        );
+      }
+      function fmt(d) {
+        return new Date(d + "T00:00:00Z").toLocaleDateString("en-US", {
+          month: "short",
+          day: "numeric",
+          year: "numeric",
+          timeZone: "UTC",
+        });
+      }
+      function count(d) {
+        let n = diff(d);
+        return n === 0 ? "Today" : n < 0 ? `${-n}d ago` : `${n}d left`;
+      }
+      function events() {
+        const base = S.flatMap((s) =>
+          s.events.map((e, i) => ({
+            id: s.id + "-" + i,
+            school: s.id,
+            date: validDate(state.dates[s.id + "-" + i])
+              ? state.dates[s.id + "-" + i]
+              : e[0],
+            title: e[1],
+            type: e[2],
+            certainty: e[3] || "verify on official site",
+          })),
+        );
+        let arr = base.map((e) => ({ ...e, ...state.events[e.id], id: e.id }));
+        for (let [id, e] of Object.entries(state.events))
+          if (id.startsWith("custom-") && e && typeof e === "object")
+            arr.push({ ...e, id });
+        return arr
+          .filter(
+            (e) =>
+              validDate(e.date) &&
+              S.some((s) => s.id === e.school) &&
+              typeof e.title === "string",
+          )
+          .sort(
+            (a, b) =>
+              a.date.localeCompare(b.date) || a.title.localeCompare(b.title),
+          );
+      }
+      function pending(id) {
+        return ["Not started", "In progress"].includes(ss(id).status);
+      }
+      function relevant(e) {
+        let st = ss(e.school).status;
+        return (
+          !state.eventDone[e.id] &&
+          !["Rejected", "Not applying", "Enrolled"].includes(st) &&
+          !(
+            e.type === "deadline" &&
+            !pending(e.school) &&
+            !e.title.includes("I-20")
+          )
+        );
+      }
+      function nextEvent(id) {
+        return events().find(
+          (e) =>
+            (!id || e.school === id) &&
+            ["deadline", "aid"].includes(e.type) &&
+            diff(e.date) >= 0 &&
+            relevant(e),
+        );
+      }
+      function getTasks(id) {
+        let base = (id === "general" ? prep : tasks).map((text, i) => ({
+          id: String(i),
+          text,
+        }));
+        let custom = Array.isArray(state.custom[id])
+          ? state.custom[id].filter(
+              (t) =>
+                t && typeof t.id === "string" && typeof t.text === "string",
+            )
+          : [];
+        return [...base, ...custom.map((t) => ({ ...t, custom: true }))];
+      }
+      function checks(id) {
+        return id === "general" ? state.prep : ss(id).checks;
+      }
+      function progress(id) {
+        let all = getTasks(id);
+        return {
+          n: all.filter((t) => checks(id)[t.id]).length,
+          total: all.length,
+        };
+      }
+      function bar(n, total) {
+        return `<div class="bar" role="progressbar" aria-valuenow="${n}" aria-valuemax="${total}" aria-valuemin="0"><i style="width:${total ? (100 * n) / total : 0}%"></i></div>`;
+      }
+      function taskRow(id, t) {
+        let done = !!checks(id)[t.id];
+        return `<div class="row" style="flex-wrap:nowrap"><label class="check ${done ? "done" : ""}" style="flex:1;min-width:0"><input type="checkbox" data-check="${esc(t.id)}" data-owner="${esc(id)}" ${done ? "checked" : ""}><span>${esc(t.text)}</span></label>${t.custom ? `<button data-remove="${esc(t.id)}" data-owner="${esc(id)}" aria-label="Delete custom task">×</button>` : ""}</div>`;
+      }
+      function toast(msg) {
+        $("toast").textContent = msg;
+        $("toast").hidden = false;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => ($("toast").hidden = true), 2300);
+      }
+      function go(tab) {
+        if (!["home", "schools", "tasks", "timeline", "settings"].includes(tab))
+          return;
+        state.tab = tab;
+        for (let t of ["home", "schools", "tasks", "timeline", "settings"])
+          $(t).hidden = t !== tab;
+        document.querySelectorAll("[data-tab]").forEach((b) => {
+          b.classList.toggle("active", b.dataset.tab === tab);
+          b.setAttribute(
+            "aria-current",
+            b.dataset.tab === tab ? "page" : "false",
+          );
+        });
+        save();
+        render();
+        window.scrollTo(0, 0);
+      }
+      function renderHome() {
+        let ids = ["general", ...S.map((s) => s.id)],
+          all = ids.map(progress),
+          n = all.reduce((a, b) => a + b.n, 0),
+          total = all.reduce((a, b) => a + b.total, 0),
+          submitted = S.filter((s) =>
+            [
+              "Submitted",
+              "Accepted",
+              "Waitlisted",
+              "Rejected",
+              "Enrolled",
+            ].includes(ss(s.id).status),
+          ).length,
+          due = events().filter(
+            (e) =>
+              ["deadline", "aid"].includes(e.type) &&
+              relevant(e) &&
+              diff(e.date) >= 0 &&
+              diff(e.date) <= 30,
+          ).length;
+        $("stats").innerHTML = [
+          [`${n}/${total}`, "Tasks completed"],
+          [`${submitted}/8`, "Applications submitted"],
+          [due, "Deadlines in 30 days"],
+          [
+            S.filter((s) => ["Accepted", "Enrolled"].includes(ss(s.id).status))
+              .length,
+            "Offers received",
+          ],
+        ]
+          .map(
+            ([v, l]) =>
+              `<div class="stat"><strong>${v}</strong><small>${l}</small></div>`,
+          )
+          .join("");
+        let e = nextEvent();
+        $("next").innerHTML = e
+          ? `<div class="row"><div><small>NEXT DEADLINE</small><h2 style="margin:3px 0">${esc(name(e.school))} · ${esc(e.title)}</h2><p class="mut">${fmt(e.date)} · ${esc(e.certainty)}</p></div><span class="chip ${diff(e.date) <= 14 ? "urgent" : ""}">${count(e.date)}</span></div><button data-go="timeline">View timeline</button>`
+          : "<h2>No upcoming application deadlines</h2><p>Check your timeline or add a reminder.</p>";
+        let quick = getTasks("general")
+          .filter((t) => !checks("general")[t.id])
+          .slice(0, 4);
+        $("quick").innerHTML =
+          quick.map((t) => taskRow("general", t)).join("") ||
+          "<p>General preparation complete!</p>";
+        $("overviewSchools").innerHTML = S.map((s) => {
+          let p = progress(s.id);
+          return `<div style="margin:12px 0"><div class="row"><button data-open-school="${s.id}" style="border:0;padding:4px;min-height:34px">${esc(s.name)} →</button><small>${esc(ss(s.id).status)} · ${p.n}/${p.total}</small></div>${bar(p.n, p.total)}</div>`;
+        }).join("");
+      }
+      function renderSchools() {
+        let q = $("search").value.toLowerCase().trim(),
+          f = $("schoolFilter").value,
+          sort = $("sort").value;
+        let open = new Set(
+          [...document.querySelectorAll("details[data-info][open]")].map(
+            (x) => x.dataset.info,
+          ),
+        );
+        let a = S.filter(
+          (s) =>
+            (s.name + " " + s.program).toLowerCase().includes(q) &&
+            (f === "all" ||
+              (f === "aid" && s.aid) ||
+              (f === "pending" && pending(s.id)) ||
+              (f === "submitted" &&
+                !pending(s.id) &&
+                ss(s.id).status !== "Not applying")),
+        );
+        a.sort((x, y) =>
+          sort === "name"
+            ? x.name.localeCompare(y.name)
+            : sort === "due"
+              ? (nextEvent(x.id)?.date || "9999").localeCompare(
+                  nextEvent(y.id)?.date || "9999",
+                )
+              : x.priority - y.priority,
+        );
+        $("schoolList").innerHTML =
+          a
+            .map((s) => {
+              let p = ss(s.id),
+                t = progress(s.id),
+                e = nextEvent(s.id);
+              return `<article class="school" id="school-${s.id}"><div class="row"><h2>${esc(s.name)}</h2>${e ? `<span class="chip ${diff(e.date) <= 14 ? "urgent" : ""}">${count(e.date)}</span>` : ""}</div><div class="sub">${esc(s.program)}</div><div class="row" style="justify-content:flex-start"><span class="chip">${s.aid ? "Potential aid" : "No confirmed aid"}</span><span class="chip">${esc(s.chance)} prospects</span></div><div class="fields">${[
+                ["Opens", s.open],
+                [
+                  "Next deadline",
+                  e ? fmt(e.date) + " · " + e.title : s.deadline,
+                ],
+                ["Decisions", s.result],
+                ["Aid deadline", s.aidDate],
+              ]
+                .map(
+                  ([k, v]) =>
+                    `<div><small>${esc(k)}</small><b>${esc(v)}</b></div>`,
+                )
+                .join(
+                  "",
+                )}</div><p><b>I-20:</b> ${esc(s.visa)}</p><p><b>Scholarship:</b> ${esc(s.fund)}</p><p><b>English:</b> ${esc(s.english)}</p><p><b>Improve:</b> ${esc(s.improve)}</p><label class="mut">Application status<select data-status="${s.id}">${statuses.map((v) => `<option ${p.status === v ? "selected" : ""}>${v}</option>`).join("")}</select></label><div class="row"><b>${t.n}/${t.total} tasks</b><small>${Math.round((100 * t.n) / t.total)}%</small></div>${bar(t.n, t.total)}<div class="row"><button class="primary" data-checklist="${s.id}">Open checklist</button><a class="linkbutton" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">Official site ↗</a></div><details class="schooldetails" data-info="${s.id}" ${open.has(s.id) ? "open" : ""}><summary>Quick checklist & notes</summary>${getTasks(
+                s.id,
+              )
+                .map((t) => taskRow(s.id, t))
+                .join(
+                  "",
+                )}<label class="mut" for="note-${s.id}">Personal notes</label><textarea id="note-${s.id}" data-note="${s.id}" placeholder="Application ID, essay ideas, scholarship offer…">${esc(p.note)}</textarea><button data-timeline="${s.id}">View / edit dates</button></details></article>`;
+            })
+            .join("") || '<div class="empty">No matching universities.</div>';
+      }
+      function renderTasks() {
+        let id = $("taskSchool").value || "general",
+          f = $("taskFilter").value,
+          p = progress(id);
+        $("taskProgress").innerHTML =
+          `<div class="row"><b>${esc(name(id))} · ${p.n}/${p.total} complete</b><strong>${Math.round((100 * p.n) / p.total)}%</strong></div>${bar(p.n, p.total)}`;
+        let a = getTasks(id).filter(
+          (t) =>
+            f === "all" ||
+            (f === "done" ? checks(id)[t.id] : !checks(id)[t.id]),
+        );
+        $("taskList").innerHTML =
+          a.map((t) => taskRow(id, t)).join("") ||
+          '<div class="empty">No tasks in this view.</div>';
+      }
+      function renderTimeline() {
+        let f = $("eventFilter").value,
+          id = $("eventSchool").value;
+        let a = events().filter(
+          (e) =>
+            (id === "all" || e.school === id) &&
+            (f === "all" ||
+              (f === "upcoming" &&
+                diff(e.date) >= 0 &&
+                !state.eventDone[e.id]) ||
+              (f === "deadline" && ["deadline", "aid"].includes(e.type)) ||
+              (f === "result" && e.type === "result") ||
+              (f === "completed" && state.eventDone[e.id])),
+        );
+        $("eventList").innerHTML =
+          a
+            .map(
+              (e) =>
+                `<div class="event ${state.eventDone[e.id] ? "completed" : ""}"><div class="date">${fmt(e.date).replace(/, \d{4}/, "")}<small>${e.date.slice(0, 4)}</small></div><div><div class="eventtitle">${esc(name(e.school))} · ${esc(e.title)}</div><small>${esc(e.type)} · ${esc(e.certainty || "personal event")}</small><div><span class="chip ${diff(e.date) >= 0 && diff(e.date) <= 14 ? "urgent" : ""}">${state.eventDone[e.id] ? "Completed" : count(e.date)}</span></div></div><div class="eventactions"><button data-event-done="${esc(e.id)}">${state.eventDone[e.id] ? "Undo" : "✓ Done"}</button><button data-edit="${esc(e.id)}">Edit</button>${e.id.startsWith("custom-") ? `<button data-delete-event="${esc(e.id)}" aria-label="Delete event">×</button>` : ""}</div></div>`,
+            )
+            .join("") || '<div class="empty">No events in this view.</div>';
+      }
+      function render() {
+        renderHome();
+        renderSchools();
+        renderTasks();
+        renderTimeline();
+      }
+      function changeCheck(id, key, val) {
+        checks(id)[key] = val;
+        if (id !== "general" && val && ss(id).status === "Not started")
+          ss(id).status = "In progress";
+        save();
+        render();
+        toast(val ? "Task completed" : "Task reopened");
+      }
+      function editEvent(id) {
+        editId = id;
+        let e = events().find((x) => x.id === id);
+        $("dialogTitle").textContent = e ? "Edit event" : "Add a reminder";
+        $("editSchool").value =
+          e?.school ||
+          ($("eventSchool").value === "all" ? S[0].id : $("eventSchool").value);
+        $("editTitle").value = e?.title || "";
+        $("editDate").value = e?.date || new Date().toISOString().slice(0, 10);
+        $("editType").value = e?.type || "check";
+        $("eventDialog").showModal();
+      }
+      function download(filename, body, type) {
+        let u = URL.createObjectURL(new Blob([body], { type }));
+        let a = document.createElement("a");
+        a.href = u;
+        a.download = filename;
+        document.body.append(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(u), 2000);
+      }
+      function ics() {
+        const enc = (s) =>
+          String(s)
+            .replace(/\\/g, "\\\\")
+            .replace(/\n/g, "\\n")
+            .replace(/,/g, "\\,")
+            .replace(/;/g, "\\;");
+        let out = [
+          "BEGIN:VCALENDAR",
+          "VERSION:2.0",
+          "PRODID:-//Summer2027//Application HQ//EN",
+          "CALSCALE:GREGORIAN",
+        ];
+        for (let e of events().filter((e) => !state.eventDone[e.id]))
+          out.push(
+            "BEGIN:VEVENT",
+            "UID:" + e.id + "@summer2027.local",
+            "DTSTAMP:" +
+              new Date()
+                .toISOString()
+                .replace(/[-:]/g, "")
+                .replace(/\.\d+Z/, "Z"),
+            "DTSTART;VALUE=DATE:" + e.date.replace(/-/g, ""),
+            "SUMMARY:" + enc(name(e.school) + " — " + e.title),
+            "DESCRIPTION:" +
+              enc("Verify dates on university website. " + (e.certainty || "")),
+            "END:VEVENT",
+          );
+        out.push("END:VCALENDAR");
+        return out.join("\r\n") + "\r\n";
+      }
+      const opts = S.map(
+        (s) => `<option value="${s.id}">${esc(s.name)}</option>`,
+      ).join("");
+      $("taskSchool").innerHTML =
+        '<option value="general">General preparation</option>' + opts;
+      $("taskSchool").value = state.taskSchool;
+      $("eventSchool").innerHTML =
+        '<option value="all">All universities</option>' + opts;
+      $("editSchool").innerHTML = opts;
+      for (let k of ["search", "schoolFilter", "sort"])
+        $(k).addEventListener(
+          k === "search" ? "input" : "change",
+          renderSchools,
+        );
+      for (let k of ["eventFilter", "eventSchool"])
+        $(k).addEventListener("change", renderTimeline);
+      $("taskSchool").onchange = () => {
+        state.taskSchool = $("taskSchool").value;
+        save();
+        renderTasks();
+      };
+      $("taskFilter").onchange = renderTasks;
+      document.addEventListener("change", (e) => {
+        let t = e.target,
+          d = t.dataset;
+        if (d.check !== undefined) {
+          changeCheck(d.owner, d.check, t.checked);
+        } else if (d.status) {
+          ss(d.status).status = t.value;
+          if (
+            [
+              "Submitted",
+              "Accepted",
+              "Waitlisted",
+              "Rejected",
+              "Enrolled",
+            ].includes(t.value)
+          )
+            ss(d.status).checks[6] = true;
+          save();
+          render();
+          toast("Application status updated");
+        }
+      });
+      document.addEventListener("input", (e) => {
+        if (e.target.dataset.note) {
+          ss(e.target.dataset.note).note = e.target.value;
+          save();
+        }
+      });
+      document.addEventListener("click", (e) => {
+        let b = e.target.closest("button");
+        if (!b) return;
+        let d = b.dataset;
+        if (d.tab || d.go) go(d.tab || d.go);
+        else if (d.checklist) {
+          $("taskSchool").value = d.checklist;
+          state.taskSchool = d.checklist;
+          $("taskFilter").value = "all";
+          go("tasks");
+        } else if (d.openSchool) {
+          $("search").value = "";
+          $("schoolFilter").value = "all";
+          go("schools");
+          $("school-" + d.openSchool)?.scrollIntoView({ block: "start" });
+        } else if (d.timeline) {
+          $("eventSchool").value = d.timeline;
+          $("eventFilter").value = "all";
+          go("timeline");
+        } else if (d.remove) {
+          if (confirm("Delete this personal task?")) {
+            state.custom[d.owner] = (state.custom[d.owner] || []).filter(
+              (x) => x.id !== d.remove,
+            );
+            delete checks(d.owner)[d.remove];
+            save();
+            render();
+            toast("Task deleted");
+          }
+        } else if (d.eventDone) {
+          state.eventDone[d.eventDone] = !state.eventDone[d.eventDone];
+          save();
+          render();
+          toast(
+            state.eventDone[d.eventDone] ? "Event completed" : "Event reopened",
+          );
+        } else if (d.edit) editEvent(d.edit);
+        else if (d.deleteEvent && confirm("Delete this personal event?")) {
+          delete state.events[d.deleteEvent];
+          delete state.eventDone[d.deleteEvent];
+          save();
+          render();
+          toast("Event deleted");
+        }
+      });
+      $("addTask").onsubmit = (e) => {
+        e.preventDefault();
+        let id = $("taskSchool").value,
+          t = $("taskText").value.trim();
+        if (!t) return;
+        if (!Array.isArray(state.custom[id])) state.custom[id] = [];
+        state.custom[id].push({
+          id:
+            "task-" + Date.now() + "-" + Math.random().toString(36).slice(2, 7),
+          text: t,
+        });
+        $("taskText").value = "";
+        $("taskFilter").value = "all";
+        save();
+        render();
+        toast("Personal task added");
+      };
+      $("newEvent").onclick = () => editEvent(null);
+      $("cancelEvent").onclick = () => $("eventDialog").close();
+      $("eventForm").onsubmit = (e) => {
+        e.preventDefault();
+        if (!validDate($("editDate").value) || !$("editTitle").value.trim())
+          return;
+        let id =
+          editId ||
+          "custom-" + Date.now() + "-" + Math.random().toString(36).slice(2, 7);
+        state.events[id] = {
+          school: $("editSchool").value,
+          title: $("editTitle").value.trim(),
+          date: $("editDate").value,
+          type: $("editType").value,
+          certainty: "personal / edited date",
+        };
+        $("eventDialog").close();
+        $("eventSchool").value = "all";
+        $("eventFilter").value = "all";
+        save();
+        render();
+        toast("Event saved");
+      };
+      $("theme").onclick = () => {
+        state.theme = !state.theme;
+        document.body.classList.toggle("dark", state.theme);
+        save();
+      };
+      $("export").onclick = () =>
+        download(
+          "summer2027-hq-backup.json",
+          JSON.stringify(state, null, 2),
+          "application/json",
+        );
+      $("calendar").onclick = () =>
+        download("summer2027-deadlines.ics", ics(), "text/calendar");
+      $("import").onclick = () => $("file").click();
+      $("file").onchange = async (e) => {
+        try {
+          let f = e.target.files[0];
+          if (!f) return;
+          let x = JSON.parse(await f.text());
+          if (!x || !x.schools || !x.prep || !x.dates) throw Error();
+          if (confirm("Replace current progress with this backup?")) {
+            state = normalize(x);
+            document.body.classList.toggle("dark", state.theme);
+            $("taskSchool").value = state.taskSchool;
+            save();
+            go(state.tab);
+            toast("Backup restored");
+          }
+        } catch (err) {
+          toast("Invalid backup file");
+        } finally {
+          e.target.value = "";
+        }
+      };
+      $("reset").onclick = () => {
+        if (
+          confirm("Reset all checklists, statuses, notes and custom dates?")
+        ) {
+          state = fresh();
+          $("taskSchool").value = "general";
+          $("taskFilter").value = "all";
+          document.body.classList.remove("dark");
+          save();
+          go("home");
+          toast("Progress reset");
+        }
+      };
+      document.body.classList.toggle("dark", state.theme);
+      go(state.tab);
+      document.body.classList.add("ready");
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden) {
+          renderHome();
+          renderTimeline();
+        }
+      });
+      setInterval(() => {
+        if (!document.hidden) {
+          renderHome();
+          if (state.tab === "timeline") renderTimeline();
+        }
+      }, 60000);
+      if (
+        location.protocol === "https:" &&
+        "serviceWorker" in navigator &&
+        document.querySelector("link[rel=manifest]")
+      )
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+    </script>
+  </body>
+</html>
