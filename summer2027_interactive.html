@@ -418,6 +418,67 @@
       .preview {
         margin: 0 0 14px;
       }
+      .fit-intro {
+        border-top: 4px solid var(--accent);
+      }
+      .fit-intro p {
+        max-width: 75ch;
+      }
+      .fit-form {
+        align-items: end;
+        display: grid;
+        grid-template-columns: 1fr 1fr 1.35fr auto;
+        gap: 10px;
+        margin-top: 16px;
+      }
+      .fit-form label {
+        display: grid;
+        gap: 4px;
+        min-width: 0;
+        font-size: 13px;
+        font-weight: 650;
+      }
+      .fit-form input,
+      .fit-form select {
+        width: 100%;
+        min-width: 0;
+      }
+      .fit-card {
+        scroll-margin-top: 106px;
+      }
+      .fit-card:focus-visible {
+        outline: 3px solid var(--accent);
+        outline-offset: 2px;
+      }
+      .fit-verdicts {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        border-block: 1px solid var(--line);
+        padding: 12px 0;
+        margin: 12px 0;
+      }
+      .fit-verdicts small {
+        display: block;
+        margin-bottom: 4px;
+      }
+      .fit-card dl {
+        margin: 0;
+        font-size: 13px;
+      }
+      .fit-card dt {
+        font-weight: 700;
+        margin: 10px 0 2px;
+      }
+      .fit-card dd {
+        margin: 0;
+      }
+      .source-links {
+        justify-content: flex-start;
+        gap: 6px 14px;
+        margin-top: 10px;
+        font-size: 12px;
+      }
       .ready #fallback {
         display: none;
       }
@@ -425,6 +486,9 @@
         display: none;
       }
       @media (max-width: 700px) {
+        .fit-form {
+          grid-template-columns: 1fr 1fr;
+        }
         .grid {
           grid-template-columns: 1fr;
         }
@@ -461,6 +525,12 @@
           padding: 8px 10px;
         }
       }
+      @media (max-width: 440px) {
+        .fit-form label:last-of-type,
+        .fit-form button {
+          grid-column: 1 / -1;
+        }
+      }
       @media (prefers-reduced-motion: reduce) {
         * {
           transition: none !important;
@@ -480,196 +550,74 @@
     <main>
       <div id="fallback">
         <div class="card preview">
-          <b>Read-only preview</b>
+          <h2>Summer 2027 fit and chances</h2>
           <p>
-            To use the interactive checklists, open this app in a real browser,
-            not the iPhone Files or ChatGPT preview. All university data is
-            visible below.
+            For your Grade 11 profile and $2,500 budget including travel, none of
+            the listed programs has a verified all-in price within budget.
+            UChicago offers partial aid. Check whether Berkeley’s media
+            scholarship returns.
+          </p>
+          <p class="mut">
+            These admission outlooks are qualitative. Open this file in a browser
+            to update the comparison and use your checklists.
           </p>
         </div>
         <div class="grid">
           <article class="school">
             <h2>UChicago</h2>
             <p>Immersion · Computational Thinking / AI / Quantum Computing</p>
-            <p><b>Opens:</b> Dec 2026 (exact date unconfirmed)</p>
-            <p><b>Deadlines:</b> Jan 13 priority · Mar 3 final</p>
-            <p><b>Decisions:</b> Mid-March / mid-April (estimated)</p>
-            <p><b>I-20:</b> I-20 eligible immersion</p>
-            <p>
-              <b>Scholarship:</b> Potential need-based reduction $5,070–$7,395
-              (earlier planning estimate; verify eligibility and award).
-            </p>
-            <p><b>Aid deadline:</b> Jan 13 recommended</p>
-            <p><b>Admission prospects:</b> Strong</p>
-            <p>
-              <b>English:</b> Tests optional in earlier shortlist; verify
-              current policy.
-            </p>
-            <p>
-              <b>Improve:</b> Technical project depth, academic essays, math
-              recommendation.
-            </p>
-            <a href="https://summer.uchicago.edu/pre-college/"
-              >Official website</a
-            >
+            <p><b>Confirm aid first · Competitive fit.</b> Grade 11 meets the academic year rule. Your coding experience supports the essay.</p>
+            <p>One published aid example leaves $175 for flights and other extras. Request aid with the application by the Jan 13 priority deadline. I-20 available after admission.</p>
+            <a href="https://summer.uchicago.edu/pre-college/pre-college-costs/">Official costs &amp; aid</a>
           </article>
           <article class="school">
             <h2>UC Berkeley</h2>
             <p>Residential Pre-College Scholars · CS courses</p>
-            <p><b>Opens:</b> Expected February (unconfirmed)</p>
-            <p><b>Deadlines:</b> Mar 8 planning estimate; verify</p>
-            <p><b>Decisions:</b> TBA</p>
-            <p><b>I-20:</b> I-20 eligible residential track</p>
-            <p>
-              <b>Scholarship:</b> One full program award reported for 2026
-              ($15,987); 2027 availability unconfirmed.
-            </p>
-            <p><b>Aid deadline:</b> TBA; check when applications open</p>
-            <p><b>Admission prospects:</b> Strong</p>
-            <p>
-              <b>English:</b> Check English-medium school documentation / waiver
-              eligibility.
-            </p>
-            <p>
-              <b>Improve:</b> GitHub portfolio, programming demos, scholarship
-              essays.
-            </p>
-            <a href="https://precollege.berkeley.edu/residential"
-              >Official website</a
-            >
+            <p><b>Watch for scholarship · Plausible if eligible.</b> Confirm age 16 by Jun 20, the B-average equivalence and English waiver.</p>
+            <p>One media award covered tuition, room and board in 2026. The 2027 details are forthcoming. Apply by Mar 8 for the residential track with I-20 support.</p>
+            <a href="https://precollege.berkeley.edu/residential">Official track &amp; scholarship</a>
           </article>
           <article class="school">
             <h2>Syracuse</h2>
-            <p>Summer College · credit-bearing CS / engineering</p>
-            <p><b>Opens:</b> Jan 4</p>
-            <p><b>Deadlines:</b> May 1 (estimated); apply earlier</p>
-            <p><b>Decisions:</b> Rolling, roughly 2–4 weeks (estimate)</p>
-            <p><b>I-20:</b> I-20 eligible credit-bearing track</p>
-            <p>
-              <b>Scholarship:</b> Up to 25% merit aid under prior-cycle policy;
-              verify international eligibility and 2027 award.
-            </p>
-            <p><b>Aid deadline:</b> Mar 1 (estimated)</p>
-            <p><b>Admission prospects:</b> Very strong</p>
-            <p>
-              <b>English:</b> English proficiency evidence; ask if a school
-              letter is accepted.
-            </p>
-            <p>
-              <b>Improve:</b> Show coding impact, businesses and leadership in
-              merit essay.
-            </p>
-            <a href="https://precollege.syr.edu/">Official website</a>
+            <p>On-campus Summer College · credit-bearing CS / engineering</p>
+            <p><b>Low priority with merit aid · Good application fit.</b> Confirm how Syracuse evaluates 92/100 against its 3.0 expectation.</p>
+            <p>Even the cheapest 2026 residential example with maximum merit aid and the application fee leaves about $39 for travel and extras. The 2027 scholarship deadline is Mar 1. Qualifying credit courses offer I-20 sponsorship.</p>
+            <a href="https://precollege.syr.edu/programs-courses/summer-college-residential/cost-and-aid-information-summer-college-on-campus/">Official pricing &amp; merit aid</a>
           </article>
           <article class="school">
             <h2>Stanford</h2>
             <p>Summer Session · Computer Science</p>
-            <p><b>Opens:</b> Nov 2, 2026</p>
-            <p>
-              <b>Deadlines:</b> Dec 14, 2026 early · Jan 20 regular · Mar 1 late
-            </p>
-            <p><b>Decisions:</b> Jan 14 / Feb 8 / Mar 15</p>
-            <p><b>I-20:</b> I-20 eligible, full-time (verify units)</p>
-            <p>
-              <b>Scholarship:</b> No confirmed institutional aid for high school
-              Summer Session.
-            </p>
-            <p><b>Aid deadline:</b> N/A</p>
-            <p><b>Admission prospects:</b> Competitive</p>
-            <p><b>English:</b> Check exemption for English-medium schooling.</p>
-            <p>
-              <b>Improve:</b> Advanced programming, technical depth, academic
-              essays.
-            </p>
-            <a href="https://summer.stanford.edu/">Official website</a>
+            <p><b>Outside budget · Competitive reach.</b> Confirm age 16 by Jun 19 and English verification. The high-school late deadline is Mar 1.</p>
+            <p>Stanford’s general residential estimate is $18,443. Summer Session offers no aid. A Stanford I-20 requires at least 8 units.</p>
+            <a href="https://stanfordsummer.zendesk.com/hc/en-us/articles/360056829614-What-is-the-cost-of-the-Summer-Session-program">Official cost estimate</a>
           </article>
           <article class="school">
             <h2>Johns Hopkins</h2>
-            <p>Explore Engineering Innovation · Homewood</p>
-            <p><b>Opens:</b> Early December 2026</p>
-            <p><b>Deadlines:</b> Feb 1 priority · Mar 12 visa applicants</p>
-            <p><b>Decisions:</b> Feb 26 / within 5 weeks</p>
-            <p><b>I-20:</b> I-20 eligible designated programs</p>
-            <p>
-              <b>Scholarship:</b> No international aid in earlier shortlist.
-            </p>
-            <p><b>Aid deadline:</b> N/A</p>
-            <p><b>Admission prospects:</b> Strong</p>
-            <p>
-              <b>English:</b> Possible exemption with 3+ years English-medium
-              schooling and official form; verify.
-            </p>
-            <p>
-              <b>Improve:</b> Engineering or robotics project; math/physics
-              recommendation.
-            </p>
-            <a href="https://ei.jhu.edu/">Official website</a>
+            <p>Explore Engineering Innovation · Homewood residential</p>
+            <p><b>Outside budget · Math equivalency unconfirmed.</b> You completed Mathematics as one course. Ask Hopkins to review the course syllabus for Algebra II and trigonometry topics.</p>
+            <p>2027 residential cost is $10,585. No international scholarships. Apply by Mar 12 for the F-1 pathway.</p>
+            <a href="https://ei.jhu.edu/programs/eei/">Official prerequisites</a>
           </article>
           <article class="school">
             <h2>Harvard</h2>
             <p>Secondary School Program · Computer Science</p>
-            <p><b>Opens:</b> December 2026</p>
-            <p><b>Deadlines:</b> Jan 13 early · Feb 10 international</p>
-            <p><b>Decisions:</b> Feb 17 / Mar 10</p>
-            <p><b>I-20:</b> I-20 eligible qualifying SSP</p>
-            <p>
-              <b>Scholarship:</b> Generally unavailable for international
-              applicants living abroad.
-            </p>
-            <p><b>Aid deadline:</b> N/A for ordinary international applicant</p>
-            <p><b>Admission prospects:</b> Competitive</p>
-            <p>
-              <b>English:</b> Expect official IELTS, TOEFL or Duolingo unless
-              program explicitly confirms an exemption.
-            </p>
-            <p>
-              <b>Improve:</b> English test, counselor report, essays and
-              academic achievements.
-            </p>
-            <a
-              href="https://summer.harvard.edu/high-school-programs/secondary-school-program/"
-              >Official website</a
-            >
+            <p><b>Outside budget · Competitive reach.</b> Your 2028 graduation fits. Confirm age 16 by Jun 13 and Harvard’s English waiver or test requirement.</p>
+            <p>Residential programs start at $9,260 plus $75 to apply. You need outside funding. The 2027 I-20 applicant deadline is Feb 10.</p>
+            <a href="https://summer.harvard.edu/high-school-programs/secondary-school-program/cost-and-financial-aid/">Official cost &amp; aid</a>
           </article>
           <article class="school">
             <h2>Yale</h2>
             <p>Summer Session · Computer Science</p>
-            <p><b>Opens:</b> Jan 11</p>
-            <p><b>Deadlines:</b> Feb 22 priority · Apr 12 A · May 17 B</p>
-            <p><b>Decisions:</b> Mar 1 / rolling</p>
-            <p><b>I-20:</b> I-20 eligible qualifying full-time courses</p>
-            <p>
-              <b>Scholarship:</b> Generally unavailable without qualifying U.S.
-              tax documentation.
-            </p>
-            <p><b>Aid deadline:</b> N/A for ordinary international applicant</p>
-            <p><b>Admission prospects:</b> Competitive</p>
-            <p>
-              <b>English:</b> Verify English evidence and school-based
-              exemption.
-            </p>
-            <p>
-              <b>Improve:</b> Strong recommendations, academic writing and
-              mathematics.
-            </p>
-            <a href="https://summer.yale.edu/">Official website</a>
+            <p><b>Outside budget · Plausible in holistic review.</b> Confirm age 16 by your session start and get Yale’s school form if you meet its 2½-year English-medium rule.</p>
+            <p>Two one-credit courses cost $11,380 before housing and fees. The 2027 rising-senior award requires a qualifying U.S. federal tax return.</p>
+            <a href="https://summer.yale.edu/dates-fees/tuition-and-fees">Official 2027 tuition</a>
           </article>
           <article class="school">
             <h2>UCLA</h2>
             <p>Summer Courses · credit-bearing CS</p>
-            <p><b>Opens:</b> Feb 17</p>
-            <p><b>Deadlines:</b> May 1 I-20 documents (A/B; verify session)</p>
-            <p><b>Decisions:</b> Registration-based</p>
-            <p><b>I-20:</b> I-20 eligible qualifying full-time courses</p>
-            <p><b>Scholarship:</b> No confirmed international scholarship.</p>
-            <p><b>Aid deadline:</b> N/A</p>
-            <p><b>Admission prospects:</b> Very strong if eligible / space</p>
-            <p>
-              <b>English:</b> Check school transcript / English-medium
-              verification acceptance.
-            </p>
-            <p><b>Improve:</b> Meet course prerequisites; register early.</p>
-            <a href="https://summer.ucla.edu/registration/">Official website</a>
+            <p><b>Hold for a full quote · Conditional registration.</b> Check approved in-person courses, seats, housing and the full-time I-20 schedule.</p>
+            <p>Tuition and travel are extra. UCLA aid is unavailable to visiting international students. Registration opens Feb 17.</p>
+            <a href="https://summer.ucla.edu/international-student-info/">Official international requirements</a>
           </article>
         </div>
       </div>
@@ -680,6 +628,7 @@
         </div>
         <nav aria-label="Main navigation">
           <button data-tab="home" class="active">Overview</button
+          ><button data-tab="fit">Fit &amp; chances</button
           ><button data-tab="schools">Universities</button
           ><button data-tab="tasks">Checklists</button
           ><button data-tab="timeline">Timeline</button
@@ -687,6 +636,13 @@
         </nav>
         <section id="home">
           <div id="stats" class="stats"></div>
+          <div class="card row">
+            <div>
+              <h2>Which programs are worth applying to?</h2>
+              <p id="fitOverview" class="mut"></p>
+            </div>
+            <button data-go="fit">See fit &amp; chances</button>
+          </div>
           <div class="card" id="next"></div>
           <div class="card">
             <div class="row">
@@ -702,6 +658,50 @@
             </div>
             <div id="overviewSchools"></div>
           </div>
+        </section>
+        <section id="fit" aria-labelledby="fitTitle" hidden>
+          <div class="card fit-intro">
+            <h2 id="fitTitle">Where to apply</h2>
+            <p>
+              Grade 11 · Class of 2028 · 92/100 · Age 16 in June. You completed
+              Mathematics as one course. Your software projects, open-source
+              work and coding awards inform the outlooks.
+              The comparison uses your English-medium schooling and need for an
+              I-20 for in-person study.
+            </p>
+            <p>
+              The outlooks are qualitative because published admissions data
+              for these programs is limited.
+            </p>
+            <form id="fitForm" class="fit-form" aria-describedby="fitFormHelp">
+              <label for="fitBudget">
+                All-in budget (USD)
+                <input id="fitBudget" type="number" inputmode="numeric" min="0"
+                  max="1000000" step="1" required />
+              </label>
+              <label for="fitTravel">
+                Flights and extras (USD)
+                <input id="fitTravel" type="number" inputmode="numeric" min="0"
+                  max="1000000" step="1" placeholder="Optional" />
+              </label>
+              <label for="fitMath">
+                Hopkins math prerequisites
+                <select id="fitMath">
+                  <option value="unknown">Math equivalency unconfirmed</option>
+                  <option value="met">Math requirements confirmed</option>
+                  <option value="missing">Missing a requirement</option>
+                </select>
+              </label>
+              <button type="submit" class="primary">Update comparison</button>
+            </form>
+            <p id="fitFormHelp" class="mut">
+              Include flights, visa costs and incidentals in extras. For Hopkins,
+              check whether your Mathematics course covers Algebra II and
+              trigonometry and verify the required A/B grades in math and science.
+            </p>
+          </div>
+          <p id="fitSummary" class="note" role="status"></p>
+          <div id="fitResults" class="grid"></div>
         </section>
         <section id="schools" hidden>
           <div class="toolbar">
@@ -770,8 +770,9 @@
             </div>
             <div id="eventList"></div>
             <p class="mut">
-              Dates from your earlier research are planning dates. Verify each
-              one on the official site. Edit any event to update your countdown.
+              Check the university’s calendar for exact deadlines and times.
+              Events labeled as estimates are reminders. Edit any event to update
+              your countdown.
             </p>
           </div>
         </section>
@@ -798,8 +799,8 @@
               />
             </div>
             <p class="mut">
-              Backup includes statuses, checklists, notes, custom tasks and
-              dates. Calendar export can be imported into Apple or Google
+              Backup includes statuses, checklists, notes, custom tasks, dates
+              and fit settings. Calendar export can be imported into Apple or Google
               Calendar.
             </p>
           </div>
@@ -816,10 +817,9 @@
           <div class="card">
             <h2>About your data</h2>
             <p>
-              Admission prospects are qualitative estimates, not acceptance
-              rates. Scholarships, I-20 rules and dates have not been reverified
-              for this app update. No live university feed or account sync. Your
-              progress stays in this browser.
+              Fit &amp; chances links to the official program information checked
+              December 5, 2026. Your progress and fit settings are saved in this
+              browser. Check the source links for updates.
             </p>
             <button id="reset">Reset all progress</button>
           </div>
@@ -859,22 +859,35 @@
               "Immersion · Computational Thinking / AI / Quantum Computing",
             priority: 1,
             aid: true,
-            chance: "Strong",
-            visa: "I-20 eligible immersion",
-            fund: "Potential need-based reduction $5,070–$7,395 (earlier planning estimate; verify eligibility and award).",
-            english:
-              "Tests optional in earlier shortlist; verify current policy.",
+            visa: "UChicago issues an I-20 after admission to Immersion.",
+            fund: "International applicants can request partial need-based aid. The aid table shows illustrative payments of $2,325 or $4,650 for qualifying households. Full aid and travel coverage are unavailable for Immersion.",
+            english: "English scores are optional. Show proficiency through your application.",
             improve:
-              "Technical project depth, academic essays, math recommendation.",
+              "Explain a technical decision you made in your news site, how you measured its effect and why it connects to your preferred course.",
             open: "Dec 2026 (exact date unconfirmed)",
-            deadline: "Jan 13 priority · Mar 3 final",
-            result: "Mid-March / mid-April (estimated)",
-            aidDate: "Jan 13 recommended",
-            url: "https://summer.uchicago.edu/pre-college/",
+            deadline: "Jan 13 priority · Mar 3 regular",
+            result: "Mid-March / mid-April",
+            aidDate: "Request with the application. Jan 13 is the priority deadline.",
+            url: "https://summer.uchicago.edu/pre-college/pre-college/immersion/",
+            assessment: {
+              outlook: "Competitive fit",
+              evidence: "Grade 11 and age 16 meet the program’s grade and age rules. Your 92/100 and real software work give you material for the essay and recommendation. Individual courses may have prerequisites.",
+              cost: 9720,
+              price: "$9,720 residential program fee for 2027",
+              aidExample: 2325,
+              aidLabel: "Confirm aid first",
+              action: "If you need aid, request it with your application by the Jan 13 priority date. UChicago waives the application fee when you submit the required aid documents. Ask for your net price before making a deposit.",
+              sources: [
+                ["Application & deadlines", "https://summer.uchicago.edu/pre-college/application-instructions/"],
+                ["Cost & aid", "https://summer.uchicago.edu/pre-college/pre-college-costs/"],
+                ["Residential I-20", "https://summer.uchicago.edu/pre-college/admitted-students/residential-programs/"],
+                ["Course finder", "https://summer.uchicago.edu/pre-college/pre-college-course-finder/"],
+              ],
+            },
             events: [
-              ["2027-01-13", "Priority application", "deadline"],
-              ["2027-01-13", "Financial aid target", "aid", "recommended"],
-              ["2027-03-03", "Final application", "deadline"],
+              ["2027-01-13", "Priority application", "deadline", "official 2027"],
+              ["2027-01-13", "Priority target for need-based aid", "aid", "recommended by UChicago"],
+              ["2027-03-03", "Regular application", "deadline", "official 2027"],
             ],
           },
           {
@@ -883,17 +896,27 @@
             program: "Residential Pre-College Scholars · CS courses",
             priority: 2,
             aid: true,
-            chance: "Strong",
-            visa: "I-20 eligible residential track",
-            fund: "One full program award reported for 2026 ($15,987); 2027 availability unconfirmed.",
-            english:
-              "Check English-medium school documentation / waiver eligibility.",
-            improve: "GitHub portfolio, programming demos, scholarship essays.",
-            open: "Expected February (unconfirmed)",
-            deadline: "Mar 8 planning estimate; verify",
-            result: "TBA",
-            aidDate: "TBA; check when applications open",
+            visa: "I-20 available through the Residential Track with a full-time course load.",
+            fund: "In 2026 one Session C media scholarship covered tuition, room and board and was open to international applicants. Berkeley says 2027 details are forthcoming. Flights and personal expenses are separate.",
+            english: "Berkeley Summer Sessions lists an English-medium school or certified school letter as grounds to request a waiver. Confirm the Residential Track process.",
+            improve: "If the media award returns, use your news site to show publishing skill and explain how you would document the summer.",
+            open: "Check the Residential Track opening date",
+            deadline: "Mar 8 residential application",
+            result: "Rolling after a complete application",
+            aidDate: "2027 media scholarship details forthcoming",
             url: "https://precollege.berkeley.edu/residential",
+            assessment: {
+              outlook: "Plausible if eligible",
+              evidence: "Your grade and software work fit the track’s course focus and written questions. Confirm that you turn 16 by Jun 20 and that Berkeley accepts your 92/100 as meeting its B-average equivalent.",
+              cost: 14687,
+              price: "$14,687–$15,987 residential in 2026. 2027 fees pending.",
+              watchScholarship: true,
+              action: "If you need funding, check the 2027 media scholarship terms before committing. Confirm travel costs, eligible in-person CS courses and the payment deadline before accepting a place.",
+              sources: [
+                ["2027 calendar", "https://summer.berkeley.edu/courses/session-dates-deadlines"],
+                ["English waiver", "https://summer.berkeley.edu/visiting-international/english-proficiency-requirement-epr"],
+              ],
+            },
             events: [
               [
                 "2027-02-01",
@@ -903,9 +926,9 @@
               ],
               [
                 "2027-03-08",
-                "Residential application planning date",
+                "Residential application",
                 "deadline",
-                "unconfirmed",
+                "official 2027",
               ],
             ],
           },
@@ -915,31 +938,43 @@
             program: "Summer College · credit-bearing CS / engineering",
             priority: 3,
             aid: true,
-            chance: "Very strong",
-            visa: "I-20 eligible credit-bearing track",
-            fund: "Up to 25% merit aid under prior-cycle policy; verify international eligibility and 2027 award.",
-            english:
-              "English proficiency evidence; ask if a school letter is accepted.",
+            visa: "Syracuse issues I-20s for qualifying on-campus credit courses.",
+            fund: "International students can apply for merit aid. The 2026 cost page lists awards up to 25%. The 2027 application lists a March 1 scholarship deadline.",
+            english: "An English test can be waived for strong students taught in English throughout secondary school. Confirm your school’s documentation.",
             improve:
-              "Show coding impact, businesses and leadership in merit essay.",
+              "Use your software impact and open-source contributions in the application and merit essay.",
             open: "Jan 4",
-            deadline: "May 1 (estimated); apply earlier",
-            result: "Rolling, roughly 2–4 weeks (estimate)",
-            aidDate: "Mar 1 (estimated)",
-            url: "https://precollege.syr.edu/",
+            deadline: "May 1",
+            result: "Rolling",
+            aidDate: "Mar 1",
+            url: "https://precollege.syr.edu/admissions/apply-to-summer-college-residential/",
+            assessment: {
+              outlook: "Good application fit",
+              evidence: "As a rising senior with strong grades and hands-on CS work, you have relevant preparation. Syracuse expects a 3.0/4.0. Ask how it evaluates your 92/100 and which 2027 credit courses fit.",
+              cost: 3260,
+              price: "$3,195–$7,995 for 2026 residential credit options, plus $65 to apply. 2027 fees pending.",
+              aidExample: 2461.25,
+              aidLabel: "Low priority with merit aid",
+              action: "Check the 2027 catalog and get a course-specific quote with airfare before paying $65. The merit example assumes a 25% award on the cheapest 2026 credit option and adds the application fee.",
+              sources: [
+                ["Cost & merit aid", "https://precollege.syr.edu/programs-courses/summer-college-residential/cost-and-aid-information-summer-college-on-campus/"],
+                ["International students", "https://precollege.syr.edu/info-for/international-students/"],
+                ["Course catalog", "https://precollege.syr.edu/browse-full-program-catalog/"],
+              ],
+            },
             events: [
-              ["2027-01-04", "Applications open", "open"],
+              ["2027-01-04", "Applications open", "open", "official 2027"],
               [
                 "2027-03-01",
-                "Merit scholarship planning date",
+                "Merit scholarship deadline",
                 "aid",
-                "estimated",
+                "official 2027",
               ],
               [
                 "2027-05-01",
-                "Application planning date",
+                "Final application",
                 "deadline",
-                "estimated",
+                "official 2027",
               ],
             ],
           },
@@ -949,16 +984,31 @@
             program: "Summer Session · Computer Science",
             priority: 4,
             aid: false,
-            chance: "Competitive",
-            visa: "I-20 eligible, full-time (verify units)",
-            fund: "No confirmed institutional aid for high school Summer Session.",
-            english: "Check exemption for English-medium schooling.",
+            visa: "A Stanford-sponsored I-20 requires at least 8 units.",
+            fund: "Stanford Summer Session says it offers no financial aid for this cycle.",
+            english: "Confirm English-medium verification with Stanford. If testing is required, examples of minimums are IELTS Academic 7.0 and Duolingo 130.",
             improve: "Advanced programming, technical depth, academic essays.",
             open: "Nov 2, 2026",
             deadline: "Dec 14, 2026 early · Jan 20 regular · Mar 1 late",
             result: "Jan 14 / Feb 8 / Mar 15",
             aidDate: "N/A",
-            url: "https://summer.stanford.edu/",
+            url: "https://summer.stanford.edu/students/high-school",
+            assessment: {
+              outlook: "Competitive reach",
+              evidence: "Your grades and software work support your application, and Stanford emphasizes academic strength in context. Grade 11 qualifies. Confirm that you turn 16 by Jun 19.",
+              cost: 18443,
+              price: "About $18,443 in Stanford’s general 2027 residential estimate",
+              action: "Get an 8-unit residential quote. In the application, lead with the hardest technical problem you solved and include your school’s grading scale.",
+              sources: [
+                ["Eligibility", "https://stanfordsummer.zendesk.com/hc/en-us/articles/360060553894-What-are-the-eligibility-requirements-for-high-school-applicants"],
+                ["What Stanford reviews", "https://stanfordsummer.zendesk.com/hc/en-us/articles/360058749613-What-is-the-admissions-committee-looking-for"],
+                ["Dates", "https://stanfordsummer.zendesk.com/hc/en-us/articles/34091236717971-What-are-the-application-deadlines"],
+                ["Cost", "https://stanfordsummer.zendesk.com/hc/en-us/articles/360056829614-What-is-the-cost-of-the-Summer-Session-program"],
+                ["Aid policy", "https://stanfordsummer.zendesk.com/hc/en-us/articles/55752946693139-Does-Summer-Session-have-financial-aid-or-scholarships"],
+                ["English tests", "https://stanfordsummer.zendesk.com/hc/en-us/articles/1500001933281-What-are-the-minimum-English-test-scores"],
+                ["I-20 units", "https://stanfordsummer.zendesk.com/hc/en-us/articles/15059872992531-How-many-units-do-I-need-to-enroll-in-if-I-have-a-Stanford-sponsored-I-20"],
+              ],
+            },
             events: [
               ["2026-11-02", "Applications open", "open"],
               ["2026-12-14", "Early application", "deadline"],
@@ -975,18 +1025,31 @@
             program: "Explore Engineering Innovation · Homewood",
             priority: 5,
             aid: false,
-            chance: "Strong",
-            visa: "I-20 eligible designated programs",
-            fund: "No international aid in earlier shortlist.",
+            visa: "I-20 sponsorship for the four-week in-person Homewood program.",
+            fund: "Engineering Innovation offers no scholarships to international applicants.",
             english:
-              "Possible exemption with 3+ years English-medium schooling and official form; verify.",
+              "Your school can submit the program’s form after at least three years of English-medium study. Otherwise send an accepted test score.",
             improve:
               "Engineering or robotics project; math/physics recommendation.",
             open: "Early December 2026",
             deadline: "Feb 1 priority · Mar 12 visa applicants",
             result: "Feb 26 / within 5 weeks",
             aidDate: "N/A",
-            url: "https://ei.jhu.edu/",
+            url: "https://ei.jhu.edu/programs/eei/",
+            assessment: {
+              outlook: "Plausible if eligible",
+              evidence: "Your lab physics, chemistry and software work fit its hands-on engineering curriculum. The residential age range is 15–17, with specific date cutoffs on the official page.",
+              cost: 10585,
+              price: "$10,585 for 2027 Homewood residential, including application fee",
+              action: "Ask your school for the Mathematics syllabus and have Hopkins review it with your transcript. Confirm that your lab science satisfies the full-year requirement. F-1 applicants apply by Mar 12.",
+              sources: [
+                ["Application & English", "https://ei.jhu.edu/admissions/application-process/"],
+                ["2027 costs", "https://ei.jhu.edu/costs-and-financial-aid/"],
+                ["Scholarships", "https://ei.jhu.edu/costs-and-financial-aid/scholarships/"],
+                ["International & I-20", "https://ei.jhu.edu/international-families/"],
+                ["Dates", "https://ei.jhu.edu/admissions/application-dates-and-deadlines/"],
+              ],
+            },
             events: [
               ["2027-02-01", "Priority application", "deadline"],
               ["2027-02-26", "Early decision", "result"],
@@ -999,18 +1062,30 @@
             program: "Secondary School Program · Computer Science",
             priority: 6,
             aid: false,
-            chance: "Competitive",
-            visa: "I-20 eligible qualifying SSP",
-            fund: "Generally unavailable for international applicants living abroad.",
+            visa: "SSP sponsors I-20s for qualifying full-time, in-person study.",
+            fund: "SSP aid requires U.S. citizenship, permanent residency or DACA.",
             english:
-              "Expect official IELTS, TOEFL or Duolingo unless program explicitly confirms an exemption.",
+              "Submit TOEFL iBT, IELTS or Duolingo unless Harvard approves its formal waiver request.",
             improve:
               "English test, counselor report, essays and academic achievements.",
-            open: "December 2026",
+            open: "Dec 1, 2026",
             deadline: "Jan 13 early · Feb 10 international",
             result: "Feb 17 / Mar 10",
-            aidDate: "N/A for ordinary international applicant",
+            aidDate: "Unavailable for your applicant category",
             url: "https://summer.harvard.edu/high-school-programs/secondary-school-program/",
+            assessment: {
+              outlook: "Competitive reach",
+              evidence: "Your 2028 graduation and college entry fit the program window. Your grades and projects support the application. Confirm age 16 by Jun 13 and get Harvard’s English waiver decision or an accepted score.",
+              cost: 9335,
+              price: "$9,260 for 4 weeks or $15,980 for 7 weeks residential in 2027, plus $75 to apply",
+              action: "Check that the CS course you want has an eligible in-person section. The 7-week option has a broader course catalog.",
+              sources: [
+                ["Admissions & English", "https://summer.harvard.edu/high-school/admissions/"],
+                ["Waiver request (PDF)", "https://summer.harvard.edu/wp-content/uploads/sites/7/2021/01/language-test-waiver-request.pdf"],
+                ["2027 cost & aid", "https://summer.harvard.edu/high-school-programs/secondary-school-program/cost-and-financial-aid/"],
+                ["Dates & I-20 deadline", "https://summer.harvard.edu/high-school/calendars/"],
+              ],
+            },
             events: [
               ["2027-01-13", "Early application", "deadline"],
               ["2027-02-10", "International application", "deadline"],
@@ -1024,17 +1099,29 @@
             program: "Summer Session · Computer Science",
             priority: 7,
             aid: false,
-            chance: "Competitive",
-            visa: "I-20 eligible qualifying full-time courses",
-            fund: "Generally unavailable without qualifying U.S. tax documentation.",
-            english: "Verify English evidence and school-based exemption.",
+            visa: "I-20 available for qualifying full-time courses. Residential pre-college students take two courses.",
+            fund: "The 2027 rising-senior scholarship requires a qualifying U.S. federal tax return. It is worth up to $1,800 per course for two courses.",
+            english: "Yale accepts its own Medium of Instruction form after at least 2½ years of primarily English-language study. Otherwise use an accepted test.",
             improve:
               "Strong recommendations, academic writing and mathematics.",
             open: "Jan 11",
             deadline: "Feb 22 priority · Apr 12 A · May 17 B",
             result: "Mar 1 / rolling",
-            aidDate: "N/A for ordinary international applicant",
-            url: "https://summer.yale.edu/",
+            aidDate: "Check only if your family can supply the qualifying U.S. tax return",
+            url: "https://summer.yale.edu/apply/pre-college-students",
+            assessment: {
+              outlook: "Plausible in holistic review",
+              evidence: "Your grade meets the rising-senior rule. You must be 16 by the session start (May 31 or Jul 5). Yale reviews your transcript, recommendations and course selections and publishes no minimum GPA.",
+              cost: 11380,
+              price: "$11,380 tuition for two 1-credit courses in 2027. Housing and fees are extra.",
+              action: "Ask a school official to submit Yale’s English instruction form if eligible. Obtain both recommendations, including one from a current teacher.",
+              sources: [
+                ["English & I-20", "https://summer.yale.edu/apply/visiting-international-students"],
+                ["2027 costs", "https://summer.yale.edu/dates-fees/tuition-and-fees"],
+                ["Aid", "https://summer.yale.edu/dates-fees/financial-assistance"],
+                ["Session deadlines", "https://summer.yale.edu/dates-fees/visiting-students"],
+              ],
+            },
             events: [
               ["2027-01-11", "Applications open", "open"],
               ["2027-02-22", "Priority application", "deadline"],
@@ -1049,25 +1136,39 @@
             program: "Summer Courses · credit-bearing CS",
             priority: 8,
             aid: false,
-            chance: "Very strong if eligible / space",
-            visa: "I-20 eligible qualifying full-time courses",
-            fund: "No confirmed international scholarship.",
-            english:
-              "Check school transcript / English-medium verification acceptance.",
+            visa: "I-20 requires an eligible full-time schedule. A six-week session typically requires at least 6 units, with at most half your units online.",
+            fund: "UCLA Summer Sessions aid is unavailable to visiting international high school students.",
+            english: "UCLA accepts a transcript or enrollment verification from a school whose primary teaching language is English.",
             improve: "Meet course prerequisites; register early.",
             open: "Feb 17",
-            deadline: "May 1 I-20 documents (A/B; verify session)",
+            deadline: "May 1 I-20 for Session A · Jun 1 for Session C",
             result: "Registration-based",
             aidDate: "N/A",
-            url: "https://summer.ucla.edu/registration/",
+            url: "https://summer.ucla.edu/courses/summer-courses/",
+            assessment: {
+              outlook: "Conditional registration",
+              evidence: "You clear the age-15 course minimum. Your ability to enroll depends on an approved course, prerequisites and a seat. The 2026 high-school list showed introductory CS online, so confirm the 2027 schedule and the F-1 course mix.",
+              cost: 2350,
+              price: "$350 registration plus UCLA’s $2,000 living estimate for 5–8 weeks, before tuition and other fees",
+              quoteNeeded: true,
+              action: "Confirm an eligible schedule and housing before paying the nonrefundable fee. UCLA Housing requires age 17 by Jun 21. If you are still 16 then, arrange housing independently.",
+              sources: [
+                ["Approved courses", "https://summer.ucla.edu/courses/approved-summer-courses-for-high-school-students/"],
+                ["International, English & I-20", "https://summer.ucla.edu/international-student-info/"],
+                ["Housing for minors", "https://summer.ucla.edu/student-services/housing-for-minors/"],
+                ["Fee calculator", "https://summer.ucla.edu/fee-calculator/"],
+                ["Aid", "https://summer.ucla.edu/faq/"],
+                ["2027 calendar", "https://summer.ucla.edu/calendar/key-academic-dates/"],
+              ],
+            },
             events: [
               ["2027-02-17", "Registration opens", "open"],
               ["2027-05-01", "I-20 documents for sessions A/B", "deadline"],
               [
                 "2027-06-01",
-                "Session C I-20 planning date",
+                "Session C I-20 application",
                 "deadline",
-                "verify",
+                "official 2027",
               ],
             ],
           },
@@ -1115,6 +1216,8 @@
         ];
       const KEY = "summer2027-hq-v3",
         oldKey = "summer2027-tracker-v1",
+        tabs = ["home", "fit", "schools", "tasks", "timeline", "settings"],
+        defaultFit = { budget: 2500, travel: null, math: "unknown" },
         fresh = () => ({
           schools: {},
           prep: {},
@@ -1125,6 +1228,7 @@
           theme: false,
           tab: "home",
           taskSchool: "general",
+          fit: { ...defaultFit },
         });
       let state = fresh(),
         storage = true,
@@ -1144,18 +1248,26 @@
             if (x[k] && typeof x[k] === "object" && !Array.isArray(x[k]))
               a[k] = x[k];
           a.theme = !!x.theme;
-          a.tab = ["home", "schools", "tasks", "timeline", "settings"].includes(
-            x.tab,
-          )
-            ? x.tab
-            : "home";
+          a.tab = tabs.includes(x.tab) ? x.tab : "home";
           a.taskSchool = ["general", ...S.map((s) => s.id)].includes(
             x.taskSchool,
           )
             ? x.taskSchool
             : "general";
+          a.fit = normalizeFit(x.fit);
         }
         return a;
+      }
+      function normalizeFit(fit) {
+        const validAmount = (value) =>
+          Number.isInteger(value) && value >= 0 && value <= 1000000;
+        return {
+          budget: validAmount(fit?.budget) ? fit.budget : defaultFit.budget,
+          travel: validAmount(fit?.travel) ? fit.travel : defaultFit.travel,
+          math: ["unknown", "met", "missing"].includes(fit?.math)
+            ? fit.math
+            : defaultFit.math,
+        };
       }
       try {
         let x = localStorage.getItem(KEY) || localStorage.getItem(oldKey);
@@ -1312,11 +1424,9 @@
         toastTimer = setTimeout(() => ($("toast").hidden = true), 2300);
       }
       function go(tab) {
-        if (!["home", "schools", "tasks", "timeline", "settings"].includes(tab))
-          return;
+        if (!tabs.includes(tab)) return;
         state.tab = tab;
-        for (let t of ["home", "schools", "tasks", "timeline", "settings"])
-          $(t).hidden = t !== tab;
+        for (const t of tabs) $(t).hidden = t !== tab;
         document.querySelectorAll("[data-tab]").forEach((b) => {
           b.classList.toggle("active", b.dataset.tab === tab);
           b.setAttribute(
@@ -1327,6 +1437,146 @@
         save();
         render();
         window.scrollTo(0, 0);
+      }
+      const dollars = new Intl.NumberFormat("en-US", {
+        style: "currency",
+        currency: "USD",
+        minimumFractionDigits: 0,
+        maximumFractionDigits: 2,
+      });
+      function budgetDecision(s) {
+        const { budget, travel, math } = state.fit;
+        const { cost, aidExample, aidLabel, watchScholarship, quoteNeeded } =
+          s.assessment;
+        const available = budget - (travel ?? 0);
+        const gap = cost - available;
+        if (s.id === "jhu" && math === "missing") {
+          return {
+            rank: 4,
+            label: "Wait for prerequisites",
+            reason: "Complete or verify the missing requirement before applying.",
+          };
+        }
+        if (available < 0) {
+          return {
+            rank: 4,
+            label: "Outside budget",
+            reason: "Your extras estimate alone exceeds your all-in budget.",
+          };
+        }
+        if (quoteNeeded && gap <= 0) {
+          return {
+            rank: 3,
+            label: "Hold for a full quote",
+            reason: `${dollars.format(available - cost)} remains after registration and estimated living expenses. It must also cover tuition, other fees and any uncounted extras.`,
+          };
+        }
+        if (gap <= 0) {
+          return {
+            rank: 0,
+            label: travel === null ? "Price the trip first" : "Consider applying",
+            reason: `The fee benchmark leaves ${dollars.format(available - cost)} after the costs you entered. Confirm the exact course price and any missing extras.`,
+          };
+        }
+        if (watchScholarship) {
+          return {
+            rank: 2,
+            label: "Watch for scholarship",
+            reason: "The 2026 fees exceed your available program budget. If the media award returns, it could cover tuition, room and board. You would still pay for travel.",
+          };
+        }
+        if (aidExample !== undefined && aidExample <= available) {
+          const left = dollars.format(available - aidExample);
+          return {
+            rank: s.id === "syracuse" ? 3 : 1,
+            label: aidLabel,
+            reason: `The ${dollars.format(aidExample)} aid example leaves ${left} after costs you entered. The award and any uncounted extras still need confirmation.`,
+          };
+        }
+        return {
+          rank: 4,
+          label: "Outside budget",
+          reason: aidExample === undefined
+            ? `The cost benchmark exceeds your available program budget by ${dollars.format(gap)}.`
+            : `Even the ${dollars.format(aidExample)} aid example exceeds your available program budget by ${dollars.format(aidExample - available)}.`,
+        };
+      }
+      function admissionOutlook(s) {
+        if (s.id !== "jhu") return s.assessment.outlook;
+        return {
+          unknown: "Math equivalency unconfirmed",
+          met: "Plausible applicant",
+          missing: "Prerequisite missing",
+        }[state.fit.math];
+      }
+      function fitCard(s, decision, open) {
+        const item = s.assessment;
+        const sources = [["Program", s.url], ...item.sources]
+          .map(([label, url]) =>
+            `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a>`,
+          )
+          .join("");
+        const conditions = s.id === "jhu" && state.fit.math === "unknown"
+          ? " You completed Mathematics as one course. Hopkins still needs to confirm whether it satisfies its Algebra II and trigonometry requirements and whether your grades meet its math and science requirement."
+          : "";
+        return `
+          <article class="school fit-card" id="fit-${s.id}" tabindex="-1">
+            <h2>${esc(s.name)}</h2>
+            <div class="sub">${esc(s.program)}</div>
+            <div class="fit-verdicts">
+              <div><small>Worth applying?</small><span class="chip${decision.rank >= 3 ? " urgent" : ""}">${esc(decision.label)}</span></div>
+              <div><small>Admission outlook</small><span class="chip">${esc(admissionOutlook(s))}</span></div>
+            </div>
+            <dl>
+              <dt>Cost</dt><dd>${esc(item.price)}</dd>
+              <dt>Budget fit</dt><dd>${esc(decision.reason)}</dd>
+              <dt>Your application</dt><dd>${esc(item.evidence + conditions)}</dd>
+              <dt>What to do</dt><dd>${esc(item.action)}</dd>
+            </dl>
+            <details class="schooldetails" data-fit-details="${s.id}" ${open ? "open" : ""}>
+              <summary>Requirements and official sources</summary>
+              <dl>
+                <dt>Funding</dt><dd>${esc(s.fund)}</dd>
+                <dt>English</dt><dd>${esc(s.english)}</dd>
+                <dt>I-20</dt><dd>${esc(s.visa)}</dd>
+                <dt>Deadline</dt><dd>${esc(s.deadline)}</dd>
+              </dl>
+              <div class="row source-links" aria-label="${esc(s.name)} official sources">${sources}</div>
+            </details>
+          </article>`;
+      }
+      function renderFit() {
+        const results = S.map((school) => ({
+          school,
+          decision: budgetDecision(school),
+        })).sort((a, b) =>
+          a.decision.rank - b.decision.rank || a.school.priority - b.school.priority,
+        );
+        const { budget, travel } = state.fit;
+        const fullPrice = results.filter(({ decision }) => decision.rank === 0).length;
+        const aidLeads = results
+          .filter(({ decision }) => decision.rank === 1 || decision.rank === 2)
+          .map(({ school }) => school.name);
+        const aidText = aidLeads.length ? ` Funding to check: ${aidLeads.join(", ")}.` : "";
+        const costText = fullPrice
+          ? `${fullPrice} published fee ${fullPrice === 1 ? "benchmark is" : "benchmarks are"} within your entered budget.`
+          : "None of the published full-price benchmarks fit.";
+        $("fitOverview").textContent = `${dollars.format(budget)} all-in. ${costText}${aidText}`;
+        const summary = `${costText}${aidText} ${travel === null
+          ? "Airfare and other extras are still unknown."
+          : `Your comparison reserves ${dollars.format(travel)} for extras.`}`;
+        if ($("fitSummary").textContent !== summary) $("fitSummary").textContent = summary;
+        const open = new Set(
+          [...$("fitResults").querySelectorAll("details[open]")].map((detail) => detail.dataset.fitDetails),
+        );
+        $("fitResults").innerHTML = results
+          .map(({ school, decision }) => fitCard(school, decision, open.has(school.id)))
+          .join("");
+      }
+      function loadFitForm() {
+        $("fitBudget").value = state.fit.budget;
+        $("fitTravel").value = state.fit.travel ?? "";
+        $("fitMath").value = state.fit.math;
       }
       function renderHome() {
         let ids = ["general", ...S.map((s) => s.id)],
@@ -1413,7 +1663,8 @@
               let p = ss(s.id),
                 t = progress(s.id),
                 e = nextEvent(s.id);
-              return `<article class="school" id="school-${s.id}"><div class="row"><h2>${esc(s.name)}</h2>${e ? `<span class="chip ${diff(e.date) <= 14 ? "urgent" : ""}">${count(e.date)}</span>` : ""}</div><div class="sub">${esc(s.program)}</div><div class="row" style="justify-content:flex-start"><span class="chip">${s.aid ? "Potential aid" : "No confirmed aid"}</span><span class="chip">${esc(s.chance)} prospects</span></div><div class="fields">${[
+              const decision = budgetDecision(s);
+              return `<article class="school" id="school-${s.id}"><div class="row"><h2>${esc(s.name)}</h2>${e ? `<span class="chip ${diff(e.date) <= 14 ? "urgent" : ""}">${count(e.date)}</span>` : ""}</div><div class="sub">${esc(s.program)}</div><div class="row" style="justify-content:flex-start"><span class="chip${decision.rank >= 3 ? " urgent" : ""}">${esc(decision.label)}</span><span class="chip">${esc(admissionOutlook(s))}</span></div><div class="fields">${[
                 ["Opens", s.open],
                 [
                   "Next deadline",
@@ -1428,7 +1679,7 @@
                 )
                 .join(
                   "",
-                )}</div><p><b>I-20:</b> ${esc(s.visa)}</p><p><b>Scholarship:</b> ${esc(s.fund)}</p><p><b>English:</b> ${esc(s.english)}</p><p><b>Improve:</b> ${esc(s.improve)}</p><label class="mut">Application status<select data-status="${s.id}">${statuses.map((v) => `<option ${p.status === v ? "selected" : ""}>${v}</option>`).join("")}</select></label><div class="row"><b>${t.n}/${t.total} tasks</b><small>${Math.round((100 * t.n) / t.total)}%</small></div>${bar(t.n, t.total)}<div class="row"><button class="primary" data-checklist="${s.id}">Open checklist</button><a class="linkbutton" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">Official site ↗</a></div><details class="schooldetails" data-info="${s.id}" ${open.has(s.id) ? "open" : ""}><summary>Quick checklist & notes</summary>${getTasks(
+                )}</div><p><b>I-20:</b> ${esc(s.visa)}</p><p><b>Scholarship:</b> ${esc(s.fund)}</p><p><b>English:</b> ${esc(s.english)}</p><p><b>Improve:</b> ${esc(s.improve)}</p><label class="mut">Application status<select data-status="${s.id}">${statuses.map((v) => `<option ${p.status === v ? "selected" : ""}>${v}</option>`).join("")}</select></label><div class="row"><b>${t.n}/${t.total} tasks</b><small>${Math.round((100 * t.n) / t.total)}%</small></div>${bar(t.n, t.total)}<div class="row"><button class="primary" data-checklist="${s.id}">Open checklist</button><button data-fit-school="${s.id}">Fit &amp; chances</button><a class="linkbutton" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">Official site ↗</a></div><details class="schooldetails" data-info="${s.id}" ${open.has(s.id) ? "open" : ""}><summary>Quick checklist & notes</summary>${getTasks(
                 s.id,
               )
                 .map((t) => taskRow(s.id, t))
@@ -1477,6 +1728,7 @@
       }
       function render() {
         renderHome();
+        renderFit();
         renderSchools();
         renderTasks();
         renderTimeline();
@@ -1551,6 +1803,18 @@
       $("eventSchool").innerHTML =
         '<option value="all">All universities</option>' + opts;
       $("editSchool").innerHTML = opts;
+      loadFitForm();
+      $("fitForm").onsubmit = (event) => {
+        event.preventDefault();
+        state.fit = normalizeFit({
+          budget: $("fitBudget").valueAsNumber,
+          travel: $("fitTravel").valueAsNumber,
+          math: $("fitMath").value,
+        });
+        save();
+        renderFit();
+        renderSchools();
+      };
       for (let k of ["search", "schoolFilter", "sort"])
         $(k).addEventListener(
           k === "search" ? "input" : "change",
@@ -1597,7 +1861,12 @@
         if (!b) return;
         let d = b.dataset;
         if (d.tab || d.go) go(d.tab || d.go);
-        else if (d.checklist) {
+        else if (d.fitSchool) {
+          go("fit");
+          const card = $("fit-" + d.fitSchool);
+          card?.focus({ preventScroll: true });
+          card?.scrollIntoView({ block: "start" });
+        } else if (d.checklist) {
           $("taskSchool").value = d.checklist;
           state.taskSchool = d.checklist;
           $("taskFilter").value = "all";
@@ -1701,6 +1970,7 @@
             state = normalize(x);
             document.body.classList.toggle("dark", state.theme);
             $("taskSchool").value = state.taskSchool;
+            loadFitForm();
             save();
             go(state.tab);
             toast("Backup restored");
@@ -1713,11 +1983,12 @@
       };
       $("reset").onclick = () => {
         if (
-          confirm("Reset all checklists, statuses, notes and custom dates?")
+          confirm("Reset all checklists, statuses, notes, custom dates and fit settings?")
         ) {
           state = fresh();
           $("taskSchool").value = "general";
           $("taskFilter").value = "all";
+          loadFitForm();
           document.body.classList.remove("dark");
           save();
           go("home");
